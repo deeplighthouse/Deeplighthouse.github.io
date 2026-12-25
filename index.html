@@ -57,25 +57,25 @@ svg.f{fill:currentColor;stroke:none}
 .mmenu .row a{flex:1;justify-content:center;border:0;border-radius:999px;font-weight:600;font-size:15.5px;padding:12px}
 .mmenu .row a.call{background:rgba(255,255,255,.1);color:#fff}
 .mmenu .row a.wa{background:var(--amber);color:var(--navy)}
-@media(min-width:1200px) and (max-width:1439px){.nav a{padding:7px 8px;font-size:14px}}
-@media(min-width:1200px){.nav,.hdr-cta{display:flex}.hdr-m,.mmenu{display:none!important}}
+@media(min-width:1280px){.nav a{padding:7px 8px;font-size:14px}}
+@media(min-width:1280px){.nav,.hdr-cta{display:flex}.hdr-m,.mmenu{display:none!important}}
 
 /* home */
 .hint{background:var(--bar);color:#fff}
 .hint p{display:flex;align-items:center;justify-content:center;gap:9px;height:46px;font-family:var(--head);font-weight:600;font-size:14px;letter-spacing:.03em;text-transform:uppercase}
 .hint svg{color:var(--amber)}
-.wall{display:grid;gap:4px;background:var(--navy);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a a" "b b" "e e" "c d" "f f"}
+.wall{display:grid;gap:4px;background:var(--navy);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a a" "b b" "e e" "c d" "f g"}
 .wall a{position:relative;display:block;overflow:hidden;background:#1e293b;text-decoration:none}
 .wall a img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
 .wall a:hover img{transform:scale(1.03)}
 .wall a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,23,42,.45),rgba(15,23,42,0) 45%)}
-.wall .a{grid-area:a;height:230px}.wall .b{grid-area:b;height:150px}.wall .c{grid-area:c;height:150px}.wall .d{grid-area:d;height:150px}.wall .e{grid-area:e;height:150px;background:#1b1446}.wall .f{grid-area:f;height:170px;background:#1e3a8a}
+.wall .a{grid-area:a;height:230px}.wall .b{grid-area:b;height:150px}.wall .c{grid-area:c;height:150px}.wall .d{grid-area:d;height:150px}.wall .e{grid-area:e;height:150px;background:#1b1446}.wall .f{grid-area:f;height:150px;background:#1e3a8a}.wall .g{grid-area:g;height:150px;background:#1f2937}
 .wall .a img{object-position:50% 40%}
 .chip-lbl{position:absolute;left:14px;bottom:14px;z-index:1;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--navy);font-family:var(--head);font-weight:600;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(15,23,42,.18)}
 .chip-lbl svg{width:14px;height:14px}
 @media(min-width:768px){
-  .wall{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-template-rows:1fr .8fr 1fr;grid-template-columns:1.3fr 1fr 1fr 1fr;grid-template-areas:"a b b b" "a e e e" "a c d f";height:clamp(520px,calc(100vh - 106px),780px)}
-  .wall .a,.wall .b,.wall .c,.wall .d,.wall .e,.wall .f{height:auto}
+  .wall{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-template-rows:1fr .8fr 1fr;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;grid-template-areas:"a b b b b" "a e e e e" "a c d f g";height:clamp(520px,calc(100vh - 106px),780px)}
+  .wall .a,.wall .b,.wall .c,.wall .d,.wall .e,.wall .f,.wall .g{height:auto}
   .chip-lbl{left:22px;bottom:22px;font-size:14px;padding:9px 16px}
 }
 
@@ -360,7 +360,7 @@ svg.f{fill:currentColor;stroke:none}
 .subcats a span{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;color:#fff;font-family:var(--head);font-weight:700;font-size:16px;display:flex;align-items:center;gap:6px}
 .subcats a span svg{width:16px;height:16px}
 @media(min-width:760px){.subcats{grid-template-columns:repeat(4,minmax(0,1fr))}.subcats a{height:220px}.subcats a span{font-size:18px}}
-.cats .cat:nth-child(9):last-child{grid-column:1/-1}
+@media(min-width:900px){.cats .cat:nth-child(10):last-child{grid-column:span 3}}
 </style>
 </head>
 <body>
@@ -374,6 +374,7 @@ svg.f{fill:currentColor;stroke:none}
       <a href="#/c/fans" data-nav="fans">Fans</a>
       <a href="#/c/switches" data-nav="switches">Switches</a>
       <a href="#/c/geysers" data-nav="geysers">Geysers</a>
+      <a href="#/c/wires" data-nav="wires">Wires</a>
       <a href="#/journal" data-nav="journal">Journal</a>
       <a href="#/quote" data-nav="quote">Get Quote</a>
       <a href="#/about" data-nav="about">About</a>
@@ -392,6 +393,7 @@ svg.f{fill:currentColor;stroke:none}
     <a href="#/c/fans" data-nav="fans">Fans</a>
     <a href="#/c/switches" data-nav="switches">Switches</a>
       <a href="#/c/geysers" data-nav="geysers">Geysers</a>
+      <a href="#/c/wires" data-nav="wires">Wires</a>
     <a href="#/journal" data-nav="journal">Journal</a>
     <a href="#/quote" data-nav="quote">Get Quote</a>
     <a href="#/about" data-nav="about">About and visit</a>
@@ -403,11 +405,11 @@ svg.f{fill:currentColor;stroke:none}
   <div class="wrap top">
     <div>
       <a class="logo" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v7"/><path d="M6.5 21a9.5 9.5 0 0 1 19 0z"/><path d="M13 25.5h6"/><path d="M3.5 21h25"/></svg>Deep Light House</a>
-      <p>A lighting and electrical showroom in APMC Market, Vashi, since 2012. Decorative and architectural lighting, fans, switches and geysers, all on display and switched on.</p>
+      <p>A lighting and electrical showroom in APMC Market, Vashi, since 2012. Decorative and architectural lighting, fans, switches, geysers and wires, all on display and switched on.</p>
     </div>
     <div>
       <h4>Categories</h4>
-      <ul><li><a href="#/c/decorative">Decorative lighting</a></li><li><a href="#/c/architectural">Architectural lighting</a></li><li><a href="#/c/led">LED lights</a></li><li><a href="#/c/fans">Fans</a></li><li><a href="#/c/switches">Switches</a></li><li><a href="#/c/geysers">Geysers</a></li><li><a href="#/journal">Journal</a></li></ul>
+      <ul><li><a href="#/c/decorative">Decorative lighting</a></li><li><a href="#/c/architectural">Architectural lighting</a></li><li><a href="#/c/led">LED lights</a></li><li><a href="#/c/fans">Fans</a></li><li><a href="#/c/switches">Switches</a></li><li><a href="#/c/geysers">Geysers</a></li><li><a href="#/c/wires">Wires</a></li><li><a href="#/journal">Journal</a></li></ul>
     </div>
     <div>
       <h4>Visit</h4>
@@ -429,7 +431,7 @@ svg.f{fill:currentColor;stroke:none}
 (function(){
 var WA='919137176461';
 function wa(m){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
-var P={geyser:'<rect x="6" y="2.5" width="12" height="17" rx="5"/><circle cx="12" cy="13" r="2.2"/><path d="M9.5 19.5v2M14.5 19.5v2"/>',
+var P={wire:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/><path d="M20 12h2.5"/>',geyser:'<rect x="6" y="2.5" width="12" height="17" rx="5"/><circle cx="12" cy="13" r="2.2"/><path d="M9.5 19.5v2M14.5 19.5v2"/>',
  arrowR:'<path d="M5 12h14M13 6l6 6-6 6"/>',
  arrowUR:'<path d="M7 17L17 7M8 7h9v9"/>',
  doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',arrowL:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
@@ -472,7 +474,7 @@ var IMG={
  track:['img/track-ring.jpg',1280,720,'Magnetic track ring light in an office ceiling'],
  archroom:['img/arch-room.jpg',1400,1050,'Living room lit with magnetic track lights, linear profiles and COB downlights'],
  fans:['img/p/emperion-magna.jpg',640,640,'Atomberg Emperion Magna 5 blade ceiling fan in teak finish with underlight'],
- switches:['img/switches.jpg',470,560,'Modular switch plates on display'],geysers:['img/geysers.jpg',880,550,'Racold Eryos storage geysers'],
+ switches:['img/switches.jpg',470,560,'Modular switch plates on display'],geysers:['img/geysers.jpg',880,550,'Racold Eryos storage geysers'],wires:['img/wires.jpg',1000,699,'Ultravolt house wires and cables'],
  led:['img/led.jpg',820,310,'Panasonic LED lights: street light, flood light, panel, bulb, strip, downlights and spot lights'],
  board:['img/signboard.jpg',1250,396,'Deep Light House board above the shop, with the name in Marathi']
 };
@@ -542,7 +544,15 @@ var CATS=[
   brandsTitle:'Brands we stock',
   brands:['Racold', 'Crompton', 'Havells', 'A. O. Smith', 'Venus', 'V-Guard'],
   tips:[['Storage or instant','A storage geyser keeps a tank of hot water ready for showers. An instant geyser heats a small amount quickly, which suits a kitchen sink or a quick hand wash.'],
-        ['Check the wiring','Ask your electrician to confirm the socket and wiring can take the geyser you choose before it is fitted.']]}
+        ['Check the wiring','Ask your electrician to confirm the socket and wiring can take the geyser you choose before it is fitted.']]},
+ {id:'wires',nav:'Wires',name:'Wires',img:'wires',
+  desc:'House wires and cables from Polycab and Ultravolt. Ask us which size and type suits your wiring work.',
+  chips:[['all','All brands'],['Polycab','Polycab'],['Ultravolt','Ultravolt']],
+  items:null,
+  brandsTitle:'Brands we stock',
+  brands:['Polycab', 'Ultravolt'],
+  tips:[['Pick the right size','House wiring uses different wire sizes, such as 1, 1.5, 2.5 and 4 sq mm, for different loads. Ask your electrician which size each circuit needs.'],
+        ['FR and HFFR wires','FR wires resist the spread of fire. HFFR wires also give off less smoke and no halogen gas. Ask us which type suits your home.']]}
 ];
 var LOGOS={Racold:'racold','A. O. Smith':'aosmith',Venus:'venus','V-Guard':'vguard',Philips:'philips',Panasonic:'panasonic',Wipro:'wipro',Polycab:'polycab',Atomberg:'atomberg',Havells:'havells',Crompton:'crompton',Orient:'orient',Kuhl:'kuhl',Jaquar:'jaquar',Nortek:'nortek',Legrand:'legrand',Anchor:'anchor',Roma:'roma',GM:'gm',Schneider:'schneider','Lauritz Knudsen':'lauritzknudsen',Goldmedal:'goldmedal',Norisys:'norisys',Kolors:'kolors',Vihan:'vihan',Belezza:'belezza',Leon:'leon',Alemac:'alemac',Wonder:'wonder'};
 var CATALOGUES={fans:{Atomberg:'atomberg',Havells:'havells',Crompton:'crompton',Orient:'orient',Polycab:'polycab',Kuhl:'kuhl'},led:{Panasonic:'panasonic',Philips:'philips',Wipro:'wipro',Polycab:'polycablights',Havells:'havellslights',Crompton:'cromptonlights',Jaquar:'jaquar',Nortek:'nortek'}};
@@ -561,6 +571,7 @@ var BROWSE=[
  ['fan','Fans','#/c/fans'],
  ['toggle','Switches','#/c/switches'],
  ['geyser','Geysers','#/c/geysers'],
+ ['wire','Wires','#/c/wires'],
  ['pin','Visit the showroom','#/about?s=visit']
 ];
 
@@ -620,6 +631,7 @@ function home(){
     tile('c','fans','Fans','#/c/fans')+
     tile('d','switches','Switches','#/c/switches')+
     tile('f','geysers','Geysers','#/c/geysers')+
+    tile('g','wires','Wires','#/c/wires')+
   '</div>'+
   '<section class="sec"><div class="wrap">'+
     '<div class="head"><p class="eyebrow">Browse by category</p><h2 class="h2">What are you looking for?</h2></div>'+
@@ -742,7 +754,7 @@ function about(){
   return '<section class="ahero"><div class="wrap grid"><div>'+
     '<p class="eyebrow">Deep Light House · Since 2012</p>'+
     '<h1>Every chandelier,<br>every pendant,<br>every switch, <em>switched on.</em></h1>'+
-    '<p class="lead">A lighting and electrical showroom in APMC Market, Vashi. Decorative and architectural lighting, fans, switches and geysers, all on display and working, so you can choose with your own eyes.</p>'+
+    '<p class="lead">A lighting and electrical showroom in APMC Market, Vashi. Decorative and architectural lighting, fans, switches, geysers and wires, all on display and working, so you can choose with your own eyes.</p>'+
     '<div class="btns"><a class="btn dark" href="#/quote">Get a quotation '+ic('arrowUR')+'</a><a class="btn ghost" href="#/c/decorative">Browse showroom '+ic('chev')+'</a></div>'+
   '</div><div class="right"><div class="stats">'+
     '<div><b>4.9</b><span>Rating on Google</span></div><div><b>200+</b><span>Google reviews</span></div>'+
@@ -751,13 +763,13 @@ function about(){
   '<section class="white trust-band"><div class="wrap">'+trust()+'</div></section>'+
   '<section class="sec"><div class="wrap"><div class="head"><p class="eyebrow">Inside our showroom</p><h2 class="h2">Come and see every light, <span class="soft">up close.</span></h2></div>'+
     '<div class="shots"><figure>'+img('track')+'</figure><figure>'+img('strips')+'</figure><figure>'+img('loop')+'</figure><figure>'+img('switches')+'</figure></div></div></section>'+
-  '<section class="sec" style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow">The showroom</p><h2 class="h2">Six collections. <span class="soft">Hundreds of choices.</span></h2></div>'+
+  '<section class="sec" style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow">The showroom</p><h2 class="h2">Seven collections. <span class="soft">Hundreds of choices.</span></h2></div>'+
     '<div class="bento">'+CATS.map(function(c){return '<a href="#/c/'+c.id+'"><div class="ph">'+img(c.img)+'</div><div class="bd"><div><small>Collection</small><h3>'+c.name+'</h3></div><span class="arr">'+ic('arrowUR')+'</span></div></a>'}).join('')+'</div></div></section>'+
   '<section class="sec white"><div class="wrap"><div class="head"><p class="eyebrow">Who we work with</p><h2 class="h2">Homes, studios, sites and offices.</h2></div>'+
     '<div class="who">'+
       '<div><b>Homeowners</b><span>See chandeliers, pendants and ceiling lights lit before you buy, and send photos of your rooms for ideas and a quote.</span></div>'+
       '<div><b>Architects and interior designers</b><span>Bring your clients to compare decorative and architectural options switched on. Send your lighting list for a quote.</span></div>'+
-      '<div><b>Builders and contractors</b><span>Lights, LED strips, fans, switches and geysers from one showroom, tested and delivered the same day, with help when the site needs more.</span></div>'+
+      '<div><b>Builders and contractors</b><span>Lights, LED strips, fans, switches, geysers and wires from one showroom, tested and delivered the same day, with help when the site needs more.</span></div>'+
       '<div><b>Offices and shops</b><span>Track lights, profile lights and smart control for workspaces and retail, with a free site visit to plan it.</span></div>'+
     '</div></div></section>'+
   '<section class="sec"><div class="wrap"><div class="head row"><div><p class="eyebrow">Google reviews</p><h2 class="h2">What our customers say.</h2></div>'+
