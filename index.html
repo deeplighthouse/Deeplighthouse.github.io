@@ -57,8 +57,8 @@ svg.f{fill:currentColor;stroke:none}
 .mmenu .row a{flex:1;justify-content:center;border:0;border-radius:999px;font-weight:600;font-size:15.5px;padding:12px}
 .mmenu .row a.call{background:rgba(255,255,255,.1);color:#fff}
 .mmenu .row a.wa{background:var(--amber);color:var(--navy)}
-@media(min-width:1500px){.nav a{padding:7px 7px;font-size:14px}}
-@media(min-width:1500px){.nav,.hdr-cta{display:flex}.hdr-m,.mmenu{display:none!important}}
+@media(min-width:1720px){.nav a{padding:7px 7px;font-size:14px}}
+@media(min-width:1720px){.nav,.hdr-cta{display:flex}.hdr-m,.mmenu{display:none!important}}
 
 /* home */
 .hint{background:var(--bar);color:#fff}
@@ -393,6 +393,7 @@ svg.f{fill:currentColor;stroke:none}
       <a href="#/c/wires" data-nav="wires">Wires</a>
       <a href="#/c/mcb" data-nav="mcb">MCB</a>
       <a href="#/journal" data-nav="journal">Journal</a>
+      <a href="#/enquiry" data-nav="enquiry">Enquiry</a>
       <a href="#/quote" data-nav="quote">Get Quote</a>
       <a href="#/about" data-nav="about">About</a>
     </nav>
@@ -416,7 +417,8 @@ svg.f{fill:currentColor;stroke:none}
       <a href="#/c/wires" data-nav="wires">Wires</a>
       <a href="#/c/mcb" data-nav="mcb">MCB</a>
     <a href="#/journal" data-nav="journal">Journal</a>
-    <a href="#/quote" data-nav="quote">Get Quote</a>
+    <a href="#/enquiry" data-nav="enquiry">Enquiry</a>
+      <a href="#/quote" data-nav="quote">Get Quote</a>
     <a href="#/about" data-nav="about">About and visit</a>
     <div class="row"><a class="call" href="tel:+919137176461">Call</a><a class="wa" href="#" data-wa="Hi, I'd like to ask about some lights.">WhatsApp</a></div>
   </div></nav>
@@ -727,8 +729,10 @@ function home(){
   '</div></section>';
 }
 
+function askMsg(pr){var sp=(pr.specs||[]).filter(function(x){return /^(Power|Sweep|Wattage|Size|Length)$/.test(x[0])})[0];
+  return 'Hi, can you share the price of this model?\n'+pr.name+(sp?'\n'+sp[0]+': '+sp[1]:'')+'\nhttps://deeplighthouse.github.io/s/'+pr.id+'.html'}
 function prodCard(pr){
-  var m='Hi, I saw the '+pr.name+' on your website. Can you share the price and the colours in stock?';
+  var m=askMsg(pr);
   var line=pr.specs?pr.specs.filter(function(x){return x[0]==='Sweep'||x[0]==='Power'||x[0]==='Wattage'||x[0]==='Length'}).slice(0,2).map(function(x){return x[1]}).join(' · '):'';if(!line)line=pr.intro.split('. ')[0].replace(/\.$/,'')+'.';
   var pic=pr.img?'<a class="ph'+(pr.cat==='fans'?' prodpic':'')+'" href="#/p/'+pr.id+'">'+img(pr.img,false,pr.name)+'</a>':'<a class="word" href="#/p/'+pr.id+'">'+pr.name+'</a>';
   return '<article class="item" data-tag="'+pr.tag+'">'+pic+'<div class="bd"><h4><a href="#/p/'+pr.id+'">'+pr.name+'</a></h4><p class="clamp">'+line+'</p>'+
@@ -775,7 +779,7 @@ var SUBOF={trackacc:['track','magnetic track accessories'],cobsur:['cob','surfac
 function product(id){
   var pr=prod(id); if(!pr)return notFound();
   var c=cat(pr.cat), chip=c.chips.filter(function(x){return x[0]===pr.tag})[0], clab=SUBOF[pr.tag]?SUBOF[pr.tag][1]:chip?(c.id==='led'?chip[1]+' LED lights':chip[1].toLowerCase()):c.name.toLowerCase();
-  var m='Hi, I saw the '+pr.name+' on your website. Can you share the price and the colours in stock?';
+  var m=askMsg(pr);
   var more=PRODUCTS.filter(function(x){return x.cat===pr.cat&&x.id!==pr.id&&x.tag===pr.tag}).slice(0,4);
   if(more.length<4)more=more.concat(PRODUCTS.filter(function(x){return x.cat===pr.cat&&x.id!==pr.id&&x.tag!==pr.tag}).slice(0,4-more.length));
   var pic=pr.img?'<div class="pic'+(pr.cat==='fans'?' prodpic':'')+'">'+img(pr.img,true,pr.name)+'</div>':'<div class="pic word">'+pr.name+'</div>';
@@ -807,6 +811,24 @@ function catbook(id){
     '<section class="sec" style="padding-top:20px"><div class="wrap">'+ctaBlock('Found a '+(b.noun||'fan')+' you like?','Send us the model name on WhatsApp for today\'s price, or visit the showroom in APMC Market, Vashi, any day from 10 am to 10 pm.')+'</div></section>';
 }
 
+function enquiry(){
+  var cats=CATS.map(function(c){return c.name});
+  return '<section class="sec"><div class="wrap qgrid"><div>'+
+    '<p class="eyebrow">Enquiry</p><h1 class="h1" style="font-size:clamp(36px,5vw,52px)">Tell us what you need.</h1>'+
+    '<p class="lead">Share your phone number and your requirement. It reaches us on WhatsApp and we reply with models, prices and availability.</p>'+
+    '<div class="contact">'+
+      '<a href="tel:+919137176461"><span class="ico">'+ic('phone')+'</span><p><b>Prefer to call?</b><span>+91 91371 76461 · +91 99303 30262</span></p></a>'+
+      '<a href="#/about?s=visit"><span class="ico">'+ic('pin')+'</span><p><b>Visit the showroom</b><span>APMC Market, Sector 19, Vashi. Daily 10 am to 10 pm.</span></p></a>'+
+    '</div></div>'+
+    '<div class="card"><form class="form" id="eForm">'+
+      '<div class="two"><div class="field"><label for="eName">Your name</label><input id="eName" name="eName" autocomplete="name" required></div>'+
+      '<div class="field"><label for="ePhone">Phone number</label><input id="ePhone" name="ePhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" required pattern="[0-9+ ]{10,15}"></div></div>'+
+      '<div class="field"><label for="eCat">Looking for <small>(optional)</small></label><select id="eCat" name="eCat"><option value="">Choose a category</option>'+cats.map(function(n){return '<option>'+n+'</option>'}).join('')+'<option>Something else</option></select></div>'+
+      '<div class="field"><label for="eMsg">Your requirement</label><textarea id="eMsg" name="eMsg" required placeholder="For example: 12 COB lights for a 2BHK in Kharghar, warm white"></textarea></div>'+
+      '<button class="btn dark block" type="submit">'+WAI+'Send enquiry on WhatsApp</button>'+
+      '<p class="note">WhatsApp opens with your enquiry filled in. Tap send to reach us.</p>'+
+    '</form></div></div></section>';
+}
 function quote(q){
   var types=['Homeowner','Architect','Interior designer','Builder or contractor','Company or office','Other'];
   return '<section class="sec"><div class="wrap qgrid"><div>'+
@@ -836,7 +858,7 @@ function about(){
     '<p class="eyebrow">Deep Light House · Since 2012</p>'+
     '<h1>Every chandelier,<br>every pendant,<br>every switch, <em>switched on.</em></h1>'+
     '<p class="lead">A lighting and electrical showroom in APMC Market, Vashi. Decorative, architectural, office, outdoor and solar lighting, fans, switches, geysers, wires and MCBs, all on display and working, so you can choose with your own eyes.</p>'+
-    '<div class="btns"><a class="btn dark" href="#/quote">Get a quotation '+ic('arrowUR')+'</a><a class="btn ghost" href="#/c/decorative">Browse showroom '+ic('chev')+'</a></div>'+
+    '<div class="btns"><a class="btn dark" href="#/enquiry">Send an enquiry '+ic('arrowUR')+'</a><a class="btn ghost" href="#/quote">Get a quotation '+ic('chev')+'</a></div>'+
   '</div><div class="right"><div class="stats">'+
     '<div><b>4.9</b><span>Rating on Google</span></div><div><b>200+</b><span>Google reviews</span></div>'+
     '<div><b>2012</b><span>Serving since</span></div><div><b>7 days</b><span>Open 10 am to 10 pm</span></div>'+
@@ -896,6 +918,7 @@ function render(){
   else if(p[0]==='c'){var c=cat(p[1]);html=category(p[1],r.q);title=(c?c.name:'Not found')+T;nav=p[1]}
   else if(p[0]==='p'){var pr=prod(p[1]);html=product(p[1]);title=(pr?pr.name:'Not found')+T;nav=pr?pr.cat:''}
   else if(p[0]==='cat'){var bk=CATBOOKS[p[1]];html=catbook(p[1]);title=(bk?bk.title:'Not found')+T;nav=bk&&bk.cat?bk.cat:'fans'}
+  else if(p[0]==='enquiry'){html=enquiry();title='Send an enquiry'+T;nav='enquiry'}
   else if(p[0]==='quote'){html=quote(r.q);title='Get a quote'+T;nav='quote'}
   else if(p[0]==='about'){html=about();title='About the showroom'+T;nav='about'}
   else if(p[0]==='journal'&&p[1]){var po=post(p[1]);html=article(p[1]);title=(po?po.title:'Not found')+T;nav='journal'}
@@ -920,6 +943,12 @@ function wire(q){
   chips.forEach(function(c){c.onclick=function(){apply(c.getAttribute('data-f'))}});
   tabs.forEach(function(tb){tb.querySelectorAll('button').forEach(function(t){t.onclick=function(){apply(t.getAttribute('data-t'))}})});
   if(chips.length)apply(q.f||'all');
+  var ef=document.getElementById('eForm');
+  if(ef)ef.onsubmit=function(e){e.preventDefault();
+    var L=['Hi, I have an enquiry.','Name: '+ef.eName.value.trim(),'Phone: '+ef.ePhone.value.trim()];
+    if(ef.eCat.value)L.push('Looking for: '+ef.eCat.value);
+    L.push('Requirement: '+ef.eMsg.value.trim());
+    window.open(wa(L.join('\n')),'_blank','noopener')};
   var qf=document.getElementById('qForm');
   if(qf)qf.onsubmit=function(e){e.preventDefault();
     var cats=[].slice.call(qf.querySelectorAll('input[name=qCat]:checked')).map(function(i){return i.value});
