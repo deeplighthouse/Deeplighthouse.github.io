@@ -1011,3 +1011,4 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
 .bs-more,.rm-guide{padding:10px 0}
 .tg9-also a{display:inline-block;padding:8px 0}
 @media(min-width:900px){.bs-more{margin:0 0 0 16px}}
+@media(min-width:900px){.subcats:has(> a:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
