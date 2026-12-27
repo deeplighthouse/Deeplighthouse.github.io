@@ -924,26 +924,22 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
 .cpage.big::after{width:220%}
 @media(min-width:900px){.cpage::after{background-size:460px 338px}}
 
-/* module: Norisys TG9 luxury band */
-.tg9{background:#101216;color:#e7e2d6;padding:44px 0;border-top:1px solid #2a2418;border-bottom:1px solid #2a2418}
-.tg9-in{display:grid;gap:26px}
-.tg9-eye{margin:0 0 10px;font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#d6b36a}
-.tg9-h{color:#fff;font-size:clamp(30px,6vw,46px);letter-spacing:-.02em}
-.tg9-h::after{content:"";display:block;width:54px;height:2px;background:#d6b36a;margin-top:14px}
-.tg9-p{margin:16px 0 0;font-size:16.5px;line-height:1.6;color:#cfc9bb;max-width:520px}
-.tg9-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.tg9 .btn{min-height:46px;padding:0 18px;font-size:15px}
-.tg9-b1{background:#d6b36a;color:#101216}
-.tg9-b1:hover{background:#e3c483}
-.tg9-b2{background:transparent;color:#f3efe6;border-color:#4a4233}
-.tg9-b2:hover{border-color:#d6b36a}
-.tg9-also{margin:18px 0 0;font-size:14.5px;color:#a8a193}
-.tg9-also a{color:#e7e2d6;text-underline-offset:3px}
-.tg9-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tg9-pics a{display:block;text-decoration:none;color:#cfc9bb;font-size:12.5px;line-height:1.35}
-.tg9-pics img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;background:#1b1e24}
-.tg9-pics span{display:block;margin-top:8px}
-@media(min-width:900px){.tg9{padding:64px 0}.tg9-in{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}.tg9-pics{gap:14px}.tg9-pics a{font-size:13.5px}}
+/* module: Norisys TG9 band. Quiet: light card in the site's own look, small label, small heading, outline buttons. */
+.tg9{padding:28px 0}
+.tg9-in{display:grid;gap:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.tg9-eye{margin:0 0 6px;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-d)}
+.tg9-h{color:var(--ink);font-size:clamp(20px,4.8vw,24px);letter-spacing:-.01em}
+.tg9-p{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--text);max-width:520px}
+.tg9-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tg9 .btn{min-height:44px;padding:0 14px;font-size:14.5px;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.tg9 .btn:hover{border-color:var(--ink);background:#fff}
+.tg9-also{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.tg9-also a{color:var(--amber-d);font-weight:600;text-underline-offset:3px;display:inline-block;padding:8px 0}
+.tg9-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tg9-pics a{display:block;text-decoration:none;color:var(--mute);font-size:12.5px;line-height:1.35}
+.tg9-pics img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block;background:#f1f5f9}
+.tg9-pics span{display:block;margin-top:6px}
+@media(min-width:900px){.tg9{padding:36px 0}.tg9-in{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;padding:24px 28px}.tg9-pics{gap:12px}.tg9-pics a{font-size:13px}}
 .item .ft a+a{margin-left:10px}
 
 /* module: BLDC savings calculator */
@@ -1009,7 +1005,7 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
 .pf-say{margin:18px 0 14px;font-size:17px;color:var(--ink)}
 @media(min-width:900px){.pfsec{padding:60px 0}.pf{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"stage head" "stage side";gap:10px 48px;align-items:start}.pf-head{grid-area:head}.pf-stage{grid-area:stage}.pf-side{grid-area:side}}
 .bs-more,.rm-guide{padding:10px 0}
-.tg9-also a{display:inline-block;padding:8px 0}
+
 @media(min-width:900px){.bs-more{margin:0 0 0 16px}}
 @media(min-width:900px){.subcats:has(> a:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .prose img{max-width:100%;height:auto;display:block;border-radius:var(--r)}
