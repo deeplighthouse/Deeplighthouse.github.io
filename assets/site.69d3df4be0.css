@@ -1112,6 +1112,13 @@ section.trust-band{position:relative;overflow:hidden;border:0;padding:36px 0;bac
 
 @media(max-width:359px){.hbtns .btn{padding:0 8px;gap:6px;font-size:14.5px}}
 
+/* a number that is counting up keeps the look of the number */
+.stats b span{font-size:inherit;color:inherit}
+
+/* small text links get a taller place to tap, with the look unchanged */
+.eyl,.pbrand a,.bmore a,.glance dd a,.rev-more a{position:relative}
+.eyl::after,.pbrand a::after,.bmore a::after,.glance dd a::after,.rev-more a::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+
 /* the Google score in gold */
 .score b{background:linear-gradient(180deg,#d97706,#92400e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#b45309}
 
