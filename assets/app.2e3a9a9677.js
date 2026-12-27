@@ -1,5 +1,8 @@
 (function(){
 var WA='919137176461';
+/* the address of the site and the Google Analytics ID: the build writes both from site.json, so a move to another domain is one change there */
+var SITE_URL="https://deeplighthouse.github.io";
+var GA_ID="";
 /* HOOKS run after every page render with the route {p:[path parts],q:{query}}; BOOT runs once at start-up, before the first render. */
 var HOOKS=[],BOOT=[],CUR=null,PRUNED=false;
 /* SLOTS let a module add HTML at fixed places: card (inside a product card), ppic (inside the product page photo box), pbtns (product page button row), pafter (product page, before the closing banner), catbar (category page, under the filter chips). Each provider is function(x){return html} where x is the product (or the category for catbar). */
@@ -374,8 +377,8 @@ var REVIEWS=[
 /* === module: light colour preview ===
    One room photo under warm, natural and cool white light, with a dimmer. An illustration: the photo is tinted and darkened, nothing else.
    Markup: lightLab(). Script: the hook at the end of this block. Styles: "module: light colour preview" in style.css. */
-var LC=[['Warm',3000,'#ffc58a','Warm white (3000K) feels cosy for bedrooms and living rooms.'],
-        ['Natural',4000,'#fff1dd','Natural white (4000K) suits kitchens and study tables.'],
+var LC=[['Warm',3000,'#ffc58a','Warm white (2700 to 3000K) feels cosy for bedrooms and living rooms.'],
+        ['Natural',4000,'#fff1dd','Natural white (around 4000K) suits kitchens and study tables.'],
         ['Cool',6500,'#d6e6ff','Cool white (6500K) is bright for offices and shops.']];
 function lcAskMsg(i,b){return 'Hi, I\'m looking for '+LC[i][0].toLowerCase()+' white ('+LC[i][1]+'K) lights'+(b<100?' that can be dimmed':'')+'. Can you suggest options?'}
 function lightLab(){
@@ -549,8 +552,9 @@ BOOT.push(function(){
     box.querySelector('[data-pfwa]').href=wa(pfMsg(fl));
   });
 });
+var WA_HELLO='Hi, I would like to ask about lights, fans or switches.';
 function ctaBlock(title,text,msg){
-  return '<div class="cta"><div><h3>'+title+'</h3><p>'+text+'</p></div><div class="btns"><a class="btn amber" href="#/quote">Get a quote '+ic('arrowUR')+'</a><a class="btn glass" href="'+wa(msg||'Hi, I\'d like to ask about some lights.')+'" target="_blank" rel="noopener">WhatsApp us</a></div></div>';
+  return '<div class="cta"><div><h3>'+title+'</h3><p>'+text+'</p></div><div class="btns"><a class="btn amber" href="#/quote">Get a quote '+ic('arrowUR')+'</a><a class="btn glass" href="'+wa(msg||WA_HELLO)+'"'+(msg?'':' data-wactx')+' target="_blank" rel="noopener">WhatsApp us</a></div></div>';
 }
 function sqpic(k){return /^p\//.test(k)||!!(IMG[k]&&IMG[k][0].indexOf('img/p/')===0)}
 /* how a square photo sits in a wide cover box: g = studio grey photo on the same grey, w = white product photo on white,
@@ -615,7 +619,7 @@ function home(){
 }
 
 function askMsg(pr){var sp=(pr.specs||[]).filter(function(x){return /^(Power|Sweep|Wattage|Size|Length)$/.test(x[0])})[0];
-  return 'Hi, can you share the price of this model?\n'+pr.name+(sp?'\n'+sp[0]+': '+sp[1]:'')+'\nhttps://deeplighthouse.github.io/s/'+pr.id+'.html'}
+  return 'Hi, can you share the price of this model?\n'+pr.name+(sp?'\n'+sp[0]+': '+sp[1]:'')+'\n'+SITE_URL+'/s/'+pr.id+'.html'}
 function prodCard(pr){
   var m=askMsg(pr);
   var line=pr.specs?pr.specs.filter(function(x){return x[0]==='Sweep'||x[0]==='Power'||x[0]==='Wattage'||x[0]==='Length'}).slice(0,2).map(function(x){return x[1]}).join(' · '):'';if(!line)line=firstSentence(pr.intro);
@@ -699,7 +703,7 @@ function product(id){
     (pr.suits?'<p class="suits">'+pr.suits+'</p>':'')+
     (pr.shot?'<figure class="pshot"><img src="'+pr.shot[0]+'" width="'+pr.shot[1]+'" height="'+pr.shot[2]+'" alt="'+pr.shot[3]+'" loading="lazy" decoding="async"><figcaption>'+pr.shot[4]+'</figcaption></figure>':'')+
     (more.length?'<h2 class="h3" style="margin-top:48px">More '+clab+'</h2><div class="grid4">'+more.map(prodCard).join('')+'</div>':'')+
-    slot('pafter',pr)+
+    slot('pafter',pr)+'<div id="seen" class="seen"></div>'+
     ctaBlock('Want to see it before you buy?','Visit the showroom in APMC Market, Vashi, any day from 10 am to 10 pm, or send us a message.','Hi, I\'d like to ask about '+pr.name+'.')+
   '</div></section>';
 }
@@ -763,6 +767,7 @@ function enquiry(){
     '<p class="lead">Share your phone number and your requirement. It reaches us on WhatsApp and we reply with models, prices and availability.</p>'+
     '<div class="contact">'+
       '<a href="tel:+919137176461"><span class="ico">'+ic('phone')+'</span><p><b>Prefer to call?</b><span>+91 91371 76461 · +91 99303 30262</span></p></a>'+
+      '<a href="'+wa('Hi, I have an enquiry.')+'" target="_blank" rel="noopener"><span class="ico">'+ic('chat')+'</span><p><b>Chat on WhatsApp</b><span>+91 91371 76461. Send a photo or your list.</span></p></a>'+
       '<a href="#/about?s=visit"><span class="ico">'+ic('pin')+'</span><p><b>Visit the showroom</b><span>APMC Market, Sector 19, Vashi. Daily 10 am to 10 pm.</span></p></a>'+
     '</div></div>'+
     '<div class="card"><form class="form" id="eForm">'+
@@ -822,6 +827,7 @@ function about(){
     '</div></div></section>'+
   '<section class="sec"><div class="wrap"><div class="head row"><div><p class="eyebrow">Google reviews</p><h2 class="h2">What our customers say.</h2></div>'+
     '<div class="score"><b>4.9</b><div><div class="st">'+STARS+'</div><span>Over 200 reviews on Google</span></div></div></div>'+
+    '<p class="rev-more"><a href="https://maps.app.goo.gl/42VhW3FLm5S5XVSr8" target="_blank" rel="noopener">Read all reviews on Google '+ic('arrowUR')+'</a></p>'+
     '<div class="revs">'+REVIEWS.map(function(r){return '<figure class="rev" style="margin:0"><div class="st">'+STARS+'</div><p>“'+r[0]+'”</p><span>'+r[1]+'</span></figure>'}).join('')+'</div></div></section>'+
   '<section class="sec white" id="visit"><div class="wrap visit"><div class="pic">'+img('board')+'</div><div>'+
     '<p class="eyebrow">Visit us</p><h2 class="h2">See it switched on before you buy.</h2>'+
@@ -829,7 +835,7 @@ function about(){
       '<div><span class="ico">'+ic('pin')+'</span><p><b>Address</b><span>Shop No. 6, Mathadi Bhavan, MAFCO Road, APMC Market, Sector 19, Vashi, Navi Mumbai 400703. Opposite Dana Bhandar.</span></p></div>'+
       '<div><span class="ico">'+ic('clock')+'</span><p><b>Hours</b><span>Every day, 10 am to 10 pm</span><br><span class="open '+o[1]+'"><i></i>'+o[0]+'</span></p></div>'+
     '</div>'+
-    '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn dark" href="https://maps.app.goo.gl/42VhW3FLm5S5XVSr8" target="_blank" rel="noopener">Get directions '+ic('arrowUR')+'</a><a class="btn ghost" href="tel:+919137176461">'+ic('phone')+'Call us</a></div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn dark" href="https://maps.app.goo.gl/42VhW3FLm5S5XVSr8" target="_blank" rel="noopener">Get directions '+ic('arrowUR')+'</a><a class="btn ghost" href="tel:+919137176461">'+ic('phone')+'Call us</a><button class="btn ghost" type="button" data-map aria-expanded="false">'+ic('pin')+'Show map</button></div><div class="mapbox" id="mapbox" hidden></div>'+
   '</div></div></section>'+
   '<section class="sec" style="padding-top:0;padding-bottom:72px"><div class="wrap">'+ctaBlock('Have a list or a drawing?','Send it on WhatsApp. We reply with a brand-wise quotation, usually the same day.')+'</div></section>';
 }
@@ -845,7 +851,7 @@ function article(id){
   var more=POSTS.filter(function(x){return x.id!==p.id}).slice(0,3);
   return '<section class="phead" style="padding-bottom:24px"><div class="wrap"><div class="art"><a class="back" href="#/journal">'+ic('arrowL')+'Back to guides</a>'+
     '<p class="eyebrow" style="margin-top:28px">'+p.tag+(p.date?' · '+p.date:'')+'</p><h1 class="h1" style="font-size:clamp(32px,4.6vw,46px)">'+p.title+'</h1>'+
-    '<div class="cover'+sqcls(p.img)+'">'+sqfill(p.img)+img(p.img,true,sqpic(p.img)&&!IMG[p.img]?palt(p):'')+'</div><div class="prose">'+p.body+'</div>'+(p.id==='bldc-fan-vs-regular-fan'?saveCalc(true):'')+'</div></div></section>'+
+    '<div class="cover'+sqcls(p.img)+'">'+sqfill(p.img)+img(p.img,true,sqpic(p.img)&&!IMG[p.img]?palt(p):'')+'</div><div class="prose">'+p.body+'</div>'+(p.id==='bldc-fan-vs-regular-fan'?saveCalc(true):'')+'<p class="art-share"><button class="btn ghost" type="button" data-share>'+ic('share')+'Share this guide</button></p></div></div></section>'+
   '<section class="sec" style="padding-top:40px"><div class="wrap">'+ctaBlock('Want to see it in person?','Visit the showroom in Vashi, open every day from 10 am to 10 pm, or ask us on WhatsApp.')+
     '<div class="head" style="margin-top:56px"><h2 class="h3" style="margin:0">More guides</h2></div><div class="posts">'+more.map(postCard).join('')+'</div></div></section>';
 }
@@ -1410,7 +1416,7 @@ function elSetQty(r,q,keep){
 function elDisarm(){clearTimeout(ELARM);var b=document.getElementById('lClear');if(b&&b.getAttribute('data-arm')){b.removeAttribute('data-arm');b.textContent='Clear list'}}
 /* the WhatsApp message: numbered lines with quantity, a link under each of the first ELLINKS items, never a price */
 function elMessage(name,note){
-  var base=/^https?:$/.test(location.protocol)?location.origin:'https://deeplighthouse.github.io';
+  var base=/^https?:$/.test(location.protocol)?location.origin:SITE_URL;
   var L=['Hi, please share prices and availability for these items:'];
   ELIST.forEach(function(it,i){var pr=prod(it.id);L.push((i+1)+'. '+pr.name+' x '+it.q);if(i<ELLINKS)L.push(base+'/p/'+pr.id+'/')});
   if(name||note)L.push('');
@@ -1581,6 +1587,7 @@ function homeBrands(){
 function homeReviews(){
   return '<section class="sec hrev"><div class="wrap"><div class="head row"><div><p class="eyebrow">Google reviews</p><h2 class="h2">What our customers say.</h2></div>'+
     '<div class="score"><b>4.9</b><div><div class="st">'+STARS+'</div><span>Over 200 reviews on Google</span></div></div></div>'+
+    '<p class="rev-more"><a href="https://maps.app.goo.gl/42VhW3FLm5S5XVSr8" target="_blank" rel="noopener">Read all reviews on Google '+ic('arrowUR')+'</a></p>'+
     '<div class="revs hrevs">'+REVIEWS.map(function(r){return '<figure class="rev" style="margin:0"><div class="st">'+STARS+'</div><p>“'+r[0]+'”</p><span>'+r[1]+'</span></figure>'}).join('')+'</div>'+
     '<p class="hrevmore"><a class="more" href="'+MO_MAP+'" target="_blank" rel="noopener">Read all reviews on Google '+ic('arrowUR')+'</a></p>'+
   '</div></section>';
@@ -1707,7 +1714,7 @@ function toPath(h){var m=h.replace(/^#/,''),q='',i=m.indexOf('?');if(i>=0){q=m.s
   if(p[0]==='p'){return prod(p[1])&&!p[2]?'p/'+p[1]+'/'+rest:null}
   if(p[0]==='cat'){if(!p[1])return 'cat/'+rest;return CATBOOKS[p[1]]?'cat/'+p[1]+'/'+rest:null}
   if(p[0]==='journal'){return !p[1]?'journal/'+rest:(post(p[1])?'journal/'+p[1]+'/'+rest:null)}
-  if(['faq','about','enquiry','quote','list'].indexOf(p[0])>=0&&!p[1])return p[0]+'/'+rest;
+  if(['faq','about','enquiry','quote','list','privacy'].indexOf(p[0])>=0&&!p[1])return p[0]+'/'+rest;
   return null}
 function relink(root){root.querySelectorAll('a[href^="#/"]').forEach(function(a){var t=toPath(a.getAttribute('href'));if(t)a.setAttribute('href',t)})}
 function parse(){return parseH(location.hash.replace(/^#/,'')||pathHash())}
@@ -1730,6 +1737,7 @@ function view(r){
   else if(p[0]==='list'){html=listPage();title='Your enquiry list'+T;nav='list'}
   else if(p[0]==='journal'&&p[1]){var po=post(p[1]);html=article(p[1]);title=(po?po.title:'Not found')+T;nav='journal'}
   else if(p[0]==='journal'){html=journal();title='Lighting Guides and Showroom News'+T;nav='journal'}
+  else if(p[0]==='privacy'&&!p[1]){html=privacy();title='Privacy'+T}
   else{html=notFound();title='Page not found'+T}
   return [html,title,nav]}
 function paint(html,quiet){app.innerHTML='<div'+(quiet?'':' class="fade"')+'>'+html+'</div>';if(location.protocol!=='file:')relink(app)}
@@ -1802,7 +1810,7 @@ render.n=0;
 addEventListener('hashchange',render);
 if(location.protocol!=='file:')relink(document);
 window.__DLH={
- routes:function(){var R=['/','/faq','/journal','/about','/enquiry','/quote','/list','/cat','/404'];
+ routes:function(){var R=['/','/faq','/journal','/about','/enquiry','/quote','/list','/cat','/privacy','/404'];
   CATS.forEach(function(c){R.push('/c/'+c.id);tagsOf(c).forEach(function(t){R.push('/c/'+c.id+'?f='+encodeURIComponent(t[0]))})});
   POSTS.forEach(function(p){R.push('/journal/'+p.id)});Object.keys(CATBOOKS).forEach(function(k){R.push('/cat/'+k)});
   PRODUCTS.forEach(function(p){R.push('/p/'+p.id)});return R},
@@ -1829,6 +1837,7 @@ window.__DLH={
   else if(p[0]==='enquiry'){desc='Send Deep Light House your lighting or electrical requirement on WhatsApp and get a reply from the showroom in Vashi.';crumbs.push(['Enquiry','enquiry/'])}
   else if(p[0]==='quote'){desc='Share your list or photos and get a brand-wise quotation from Deep Light House in Vashi, Navi Mumbai.';crumbs.push(['Get a quote','quote/'])}
   else if(p[0]==='list'){desc='Collect products as you browse the Deep Light House website, then send the whole list to the showroom in Vashi on WhatsApp for prices and availability.';crumbs.push(['Your enquiry list','list/'])}
+  else if(p[0]==='privacy'){desc='How the Deep Light House website handles your information: no accounts, enquiries go to WhatsApp, and what visit counting it uses.';crumbs.push(['Privacy','privacy/'])}
   relink(d);
   var faqs=p[0]==='faq'&&typeof FAQ!=='undefined'?FAQ:null;
   return {path:toPath('#'+h),title:title,desc:desc.length>158?desc.slice(0,155).replace(/\s+\S*$/,'')+'...':desc,html:'<div>'+d.innerHTML+'</div>',crumbs:crumbs,img:p[0]==='p'&&prod(p[1])&&prod(p[1]).img?'img/'+prod(p[1]).img+'.jpg':null,faq:faqs,noindex:p[0]==='enquiry'||p[0]==='quote'||p[0]==='list'}}
@@ -1898,6 +1907,124 @@ var SEO=(function(){
 window.__DLH.route=(function(base){return function(h){return SEO.meta(h,base(h))}})(window.__DLH.route);
 /* old #/ addresses and repainted pages get the same title as the static page */
 HOOKS.push(function(r){var t=SEO.title(r);if(t&&document.title!==t)document.title=t});
+/* ---------- module: launch ---------- */
+/* Share buttons, the map on the About page, recently viewed products, the privacy page, WhatsApp buttons that follow the
+   page, and visit counting. Visit counting stays off until GA_ID is set: nothing loads and nothing is sent without it.
+   What it sends: page views and taps (Call, WhatsApp, Directions, forms that open WhatsApp, catalogues, search words,
+   product names). It never sends a name, a phone number or the text of a message. A tap on WhatsApp or Call is a tap,
+   not a confirmed enquiry, and the event names say so. */
+P.share='<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/>';
+var MAPS_URL='https://maps.app.goo.gl/42VhW3FLm5S5XVSr8';
+function privacy(){
+  var counting=GA_ID?
+    '<p>We use Google Analytics to count visits: which pages are opened, roughly which city visitors are in, which site sent them here, and how many times the Call, WhatsApp and Directions buttons are tapped. It uses cookies in your browser. We do not send your name, your phone number or the text of your messages to it.</p>'+
+    '<p>You can switch visit counting off for this browser at any time.</p><p><button class="btn ghost" type="button" data-noga></button></p>':
+    '<p>This website does not count visits or use tracking cookies at the moment. If that changes, this page will say so first.</p>';
+  return '<section class="sec"><div class="wrap"><a class="back" href="#/">'+ic('arrowL')+'Back to home</a><p class="eyebrow">Privacy</p><h1 class="h2">Your information on this website.</h1>'+
+    '<p class="lead">This website shows what is on display at Deep Light House. It has no accounts and takes no payments. This page says what happens to your information when you use it.</p>'+
+    '<div class="prose priv">'+
+    '<h2>What you send us</h2><p>The enquiry form, the quote form and the enquiry list do not save anything on this website. They open WhatsApp on your phone with your message filled in, and it reaches us only when you tap send. We use your name, number and message to reply to you.</p>'+
+    '<h2>What stays on your device</h2><p>The products you add to your enquiry list, and the products you looked at last, are saved in your own browser so they are still there when you come back. They are not sent to us. Clearing your list, or your browser data, removes them.</p>'+
+    '<h2>Visit counting</h2>'+counting+
+    '<h2>Other services</h2><p>WhatsApp, phone calls, Google Maps and the catalogue files open in their own apps, which have their own privacy terms. The website is hosted on GitHub Pages, which keeps ordinary server records of visits.</p>'+
+    '<h2>Questions</h2><p>Write to <a href="mailto:deep.dp14@gmail.com">deep.dp14@gmail.com</a> or call <a href="tel:+919137176461">+91 91371 76461</a>.</p>'+
+    '</div></div></section>';
+}
+addSlot('pbtns',function(pr){return '<button class="btn ghost" type="button" data-share>'+ic('share')+'Share</button>'});
+/* WhatsApp buttons in the menu, the bottom bar, the footer and the banners open with a message about the page in view */
+function ctxMsg(r){var p=(r&&r.p)||[];
+  if(p[0]==='p'&&prod(p[1]))return askMsg(prod(p[1]));
+  if(p[0]==='c'&&cat(p[1])){var c=cat(p[1]),f=r.q&&r.q.f,tg=f&&f!=='all'?tagsOf(c).filter(function(t){return t[0]===f})[0]:null,brandcat=!(c.items||c.subs)&&c.id!=='fans';
+    var lab=tg?(brandcat?tg[1]+' '+(c.id==='led'?'LED lights':c.id==='mcb'?'MCBs':(c.lc||c.name.toLowerCase())):tg[1].toLowerCase()):(c.id==='led'?'LED lights':c.id==='mcb'?'MCBs':c.name.toLowerCase());
+    return 'Hi, I am looking at '+lab+' on your website. Can you help me choose?'}
+  if(p[0]==='cat'&&p[1]&&CATBOOKS[p[1]])return 'Hi, I was looking at the '+CATBOOKS[p[1]].name+' catalogue on your website. Can you share prices for these models?';
+  if(p[0]==='journal'&&p[1]&&post(p[1]))return 'Hi, I read "'+post(p[1]).title+'" on your website and have a question.';
+  return WA_HELLO}
+HOOKS.push(function(r){var m=ctxMsg(r);document.querySelectorAll('[data-wactx]').forEach(function(a){a.href=wa(m);a.target='_blank';a.rel='noopener'})});
+/* recently viewed products: kept in the visitor's own browser, shown under a product */
+var SEEN_KEY='dlh-seen';
+function seenRead(){try{var a=JSON.parse(localStorage.getItem(SEEN_KEY)||'[]');return (a instanceof Array?a:[]).filter(function(i){return typeof i==='string'&&prod(i)})}catch(e){return []}}
+HOOKS.push(function(r){
+  if(location.protocol==='file:')return;
+  var ids=seenRead(),cur=r.p[0]==='p'&&prod(r.p[1])?r.p[1]:null,host=document.getElementById('seen');
+  if(host){var show=ids.filter(function(i){return i!==cur}).slice(0,4);
+    host.innerHTML=show.length?'<h2 class="h3">Recently viewed</h2><div class="grid4">'+show.map(function(i){return prodCard(prod(i))}).join('')+'</div>':'';
+    if(show.length){relink(host);if(typeof elSync==='function')elSync()}}
+  if(cur){ids=[cur].concat(ids.filter(function(i){return i!==cur})).slice(0,8);try{localStorage.setItem(SEEN_KEY,JSON.stringify(ids))}catch(e){}}
+});
+/* visit counting */
+var AN=(function(){
+  var on=false,injected=false,log=[];
+  function allowed(){try{
+    if(!GA_ID||!/^https?:$/.test(location.protocol)||/^(localhost$|127\.|192\.168\.|10\.)/.test(location.hostname))return false;
+    if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl)return false;
+    return localStorage.getItem('dlh-noga')!=='1'}catch(e){return false}}
+  function start(){if(on||!allowed())return;on=true;
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
+    window.gtag('js',new Date());window.gtag('config',GA_ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+    var go=function(){if(injected)return;injected=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);document.head.appendChild(s)};
+    if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',function(){setTimeout(go,1200)})}
+  function ev(name,params){log.push([name,params||{}]);if(log.length>80)log.shift();if(!on)return;try{window.gtag('event',name,params||{})}catch(e){}}
+  function stop(){try{localStorage.setItem('dlh-noga','1')}catch(e){}if(GA_ID)window['ga-disable-'+GA_ID]=true;on=false}
+  function resume(){try{localStorage.removeItem('dlh-noga')}catch(e){}if(GA_ID)window['ga-disable-'+GA_ID]=false;start()}
+  return {start:start,ev:ev,log:log,stop:stop,resume:resume,off:function(){try{return localStorage.getItem('dlh-noga')==='1'}catch(e){return false}}}
+})();
+window.__dlhEvents=AN.log;
+function anWhere(el){return el.closest('#bbar')?'bottom_bar':el.closest('#mmenu')?'menu':el.closest('header')?'header':el.closest('footer')?'footer':el.closest('.cta')?'banner':el.closest('#srchRes')?'search':el.closest('.item')?'product_card':'page'}
+function anCtx(el){var r=CUR||parse(),o={place:el?anWhere(el):'page',page_type:r.p[0]||'home'},pr=null,card=el&&el.closest?el.closest('.item[data-id]'):null;
+  if(card&&prod(card.getAttribute('data-id')))pr=prod(card.getAttribute('data-id'));else if(r.p[0]==='p'&&prod(r.p[1]))pr=prod(r.p[1]);
+  if(pr){o.item_name=pr.name;o.item_category=cat(pr.cat).name;if(pr.brand)o.item_brand=pr.brand}
+  else if(r.p[0]==='c'&&cat(r.p[1]))o.item_category=cat(r.p[1]).name;
+  else if(r.p[0]==='cat'&&r.p[1]&&CATBOOKS[r.p[1]])o.catalogue=CATBOOKS[r.p[1]].name+': '+CATBOOKS[r.p[1]].title;
+  return o}
+HOOKS.push(function(r){
+  AN.start();
+  var o={page_title:document.title,page_location:location.href.split('#')[0],page_path:location.pathname};
+  if(r.p[0]==='c'&&cat(r.p[1]))o.content_group=cat(r.p[1]).name;else if(r.p[0]==='p'&&prod(r.p[1]))o.content_group=cat(prod(r.p[1]).cat).name;else o.content_group=r.p[0]||'home';
+  AN.ev('page_view',o);
+  if(r.p[0]==='p'&&prod(r.p[1])){var pr=prod(r.p[1]);AN.ev('view_item',{items:[{item_id:pr.id,item_name:pr.name,item_category:cat(pr.cat).name,item_brand:pr.brand||undefined}]})}
+  if(r.p[0]==='cat'&&r.p[1]&&CATBOOKS[r.p[1]])AN.ev('catalogue_open',{catalogue:CATBOOKS[r.p[1]].name+': '+CATBOOKS[r.p[1]].title});
+  var ng=document.querySelector('[data-noga]');if(ng)ng.textContent=AN.off()?'Visit counting is off on this device. Turn it on':'Turn off visit counting on this device';
+});
+var AN_TOOL={},AN_ST=0;
+document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target:null;if(!t)return;
+  var a=t.closest('a[href]'),h=a?a.getAttribute('href')||'':'';
+  if(a){
+    if(/^https:\/\/wa\.me\//.test(h))AN.ev('whatsapp_click',anCtx(a));
+    else if(/^tel:/.test(h))AN.ev('call_click',anCtx(a));
+    else if(/^mailto:/.test(h))AN.ev('email_click',anCtx(a));
+    else if(/maps\.app\.goo\.gl|google\.[a-z.]+\/maps/.test(h))AN.ev('directions_click',anCtx(a));
+    else if(/\.pdf($|\?)/.test(h)){var o=anCtx(a);o.file=h.split('/').pop();AN.ev('catalogue_download',o)}
+    else if(a.closest('#srchRes')){AN.ev('search_result_click',{link_text:a.textContent.replace(/\s+/g,' ').trim().slice(0,80)})}
+  }
+  var b=t.closest('[data-ladd]');if(b&&b.getAttribute('aria-pressed')!=='true'){var pr=prod(b.getAttribute('data-ladd'));if(pr)AN.ev('add_to_list',{item_name:pr.name,item_category:cat(pr.cat).name})}
+  var tool=t.closest('[data-room]')?'shop_by_room':t.closest('[data-pfw],[data-pff]')?'switch_finish_preview':null;
+  if(tool&&!AN_TOOL[tool+location.pathname]){AN_TOOL[tool+location.pathname]=1;AN.ev('tool_use',{tool:tool})}
+  /* share */
+  var sh=t.closest('[data-share]');
+  if(sh){e.preventDefault();var url=/^https?:$/.test(location.protocol)?location.origin+location.pathname:SITE_URL,title=document.title.replace(/ \| .*$/,'');
+    AN.ev('share',anCtx(sh));
+    if(navigator.share){navigator.share({title:title,text:title+' at Deep Light House, Vashi',url:url}).catch(function(){})}
+    else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){if(typeof elToast==='function')elToast('Link copied. Paste it in a message','')},function(){window.open(wa2(title+' '+url),'_blank','noopener')})}
+    else window.open(wa2(title+' '+url),'_blank','noopener')}
+  /* the map loads only when asked for, so the page stays light */
+  var mp=t.closest('[data-map]');
+  if(mp){var box=document.getElementById('mapbox');if(box){var open=box.hidden;box.hidden=!open;mp.setAttribute('aria-expanded',open?'true':'false');
+    if(open&&!box.firstChild){box.innerHTML='<iframe title="Map showing Deep Light House in APMC Market, Vashi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Deep+Light+House,+Mathadi+Bhavan,+APMC+Market,+Sector+19,+Vashi,+Navi+Mumbai&z=16&output=embed"></iframe><p><a href="'+MAPS_URL+'" target="_blank" rel="noopener">Open in Google Maps</a></p>';AN.ev('map_open',{place:'page'})}}}
+  var ng=t.closest('[data-noga]');if(ng){if(AN.off())AN.resume();else AN.stop();ng.textContent=AN.off()?'Visit counting is off on this device. Turn it on':'Turn off visit counting on this device'}
+},true);
+function wa2(m){return 'https://wa.me/?text='+encodeURIComponent(m)}
+/* forms that open WhatsApp: counted as "opened WhatsApp", because the visitor still has to tap send there */
+document.addEventListener('submit',function(e){var f=e.target,id=f&&f.id;
+  if(id==='qForm')AN.ev('quote_form_open_whatsapp',{place:'page'});
+  else if(id==='eForm')AN.ev('enquiry_form_open_whatsapp',{place:'page'});
+  else if(id==='lForm')AN.ev('list_open_whatsapp',{items:typeof ELIST!=='undefined'?ELIST.length:0})},true);
+/* search words: sent once the visitor stops typing; anything that looks like a phone number or an email is left out */
+document.addEventListener('input',function(e){var t=e.target;if(!t)return;
+  if(t.id==='srchIn'){clearTimeout(AN_ST);AN_ST=setTimeout(function(){var q=t.value.replace(/\s+/g,' ').trim().toLowerCase().slice(0,60);if(q.length>=3&&!/\d{6,}|@/.test(q))AN.ev('search',{search_term:q})},1600);return}
+  var tool=t.closest?(t.closest('#light')?'light_colour_preview':t.closest('#save,.bs')?'bldc_savings_calculator':null):null;
+  if(tool&&!AN_TOOL[tool+location.pathname]){AN_TOOL[tool+location.pathname]=1;AN.ev('tool_use',{tool:tool})}},true);
 BOOT.forEach(function(f){try{f()}catch(e){console.error(e)}});
 render();
 })();
