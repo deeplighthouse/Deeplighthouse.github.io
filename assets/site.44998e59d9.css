@@ -923,3 +923,25 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='250'%3E%3Ctext x='170' y='132' text-anchor='middle' transform='rotate(-28 170 125)' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='24' letter-spacing='1' fill='%23ffffff' fill-opacity='.2' stroke='%230f172a' stroke-opacity='.17' stroke-width='.7'%3EDeep Light House%3C/text%3E%3C/svg%3E") 0 0/340px 250px}
 .cpage.big::after{width:220%}
 @media(min-width:900px){.cpage::after{background-size:460px 338px}}
+
+/* module: Norisys TG9 luxury band */
+.tg9{background:#101216;color:#e7e2d6;padding:44px 0;border-top:1px solid #2a2418;border-bottom:1px solid #2a2418}
+.tg9-in{display:grid;gap:26px}
+.tg9-eye{margin:0 0 10px;font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#d6b36a}
+.tg9-h{color:#fff;font-size:clamp(30px,6vw,46px);letter-spacing:-.02em}
+.tg9-h::after{content:"";display:block;width:54px;height:2px;background:#d6b36a;margin-top:14px}
+.tg9-p{margin:16px 0 0;font-size:16.5px;line-height:1.6;color:#cfc9bb;max-width:520px}
+.tg9-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tg9 .btn{min-height:46px;padding:0 18px;font-size:15px}
+.tg9-b1{background:#d6b36a;color:#101216}
+.tg9-b1:hover{background:#e3c483}
+.tg9-b2{background:transparent;color:#f3efe6;border-color:#4a4233}
+.tg9-b2:hover{border-color:#d6b36a}
+.tg9-also{margin:18px 0 0;font-size:14.5px;color:#a8a193}
+.tg9-also a{color:#e7e2d6;text-underline-offset:3px}
+.tg9-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tg9-pics a{display:block;text-decoration:none;color:#cfc9bb;font-size:12.5px;line-height:1.35}
+.tg9-pics img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;background:#1b1e24}
+.tg9-pics span{display:block;margin-top:8px}
+@media(min-width:900px){.tg9{padding:64px 0}.tg9-in{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}.tg9-pics{gap:14px}.tg9-pics a{font-size:13.5px}}
+.item .ft a+a{margin-left:10px}
