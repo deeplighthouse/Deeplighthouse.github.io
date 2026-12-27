@@ -32,7 +32,7 @@ svg.f{fill:currentColor;stroke:none}
 .hint{background:var(--bar);color:#fff}
 .hint p{display:flex;align-items:center;justify-content:center;gap:9px;height:46px;font-family:var(--head);font-weight:600;font-size:14px;letter-spacing:.03em;text-transform:uppercase}
 .hint svg{color:var(--amber)}
-.wall{display:grid;gap:4px;background:var(--navy);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a a" "b b" "e e" "c d" "f g" "h o" "s s" "q q"}
+.wall{display:grid;gap:4px;background:var(--navy);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a a" "b b" "e e" "c d" "f g" "h o" "s s" "q p"}
 .wall a{position:relative;display:block;overflow:hidden;background:#1e293b;text-decoration:none}
 .wall a img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
 .wall a:hover img{transform:scale(1.03)}
@@ -42,7 +42,7 @@ svg.f{fill:currentColor;stroke:none}
 .chip-lbl{position:absolute;left:14px;bottom:14px;z-index:1;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--navy);font-family:var(--head);font-weight:600;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(15,23,42,.18)}
 .chip-lbl svg{width:14px;height:14px}
 @media(min-width:768px){
-  .wall{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-template-rows:1fr .8fr 1fr;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr 1fr;grid-template-areas:"a b b b s s" "a e e q o o" "a c d f g h";height:clamp(520px,calc(100vh - 106px),780px)}
+  .wall{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-template-rows:1fr .8fr 1fr;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr 1fr;grid-template-areas:"a b b b s p" "a e e q o o" "a c d f g h";height:clamp(520px,calc(100vh - 106px),780px)}
   .wall .a,.wall .b,.wall .c,.wall .d,.wall .e,.wall .f,.wall .g,.wall .h,.wall a.o,.wall a.s,.wall a.q{height:auto}
   .chip-lbl{left:22px;bottom:22px;font-size:14px;padding:9px 16px}
 }
@@ -1009,3 +1009,11 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
 @media(min-width:900px){.bs-more{margin:0 0 0 16px}}
 @media(min-width:900px){.subcats:has(> a:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .prose img{max-width:100%;height:auto;display:block;border-radius:var(--r)}
+
+/* === Appliances: home tile and the showroom photo on a product page === */
+.wall a.p{grid-area:p;height:190px}
+.wall a.q{height:190px}
+@media(min-width:768px){.wall a.p{height:auto}}
+.pshot{margin:28px 0 0;max-width:380px}
+.pshot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.pshot figcaption{font-size:13px;color:#5b6576;margin-top:8px}
