@@ -339,6 +339,75 @@ var REVIEWS=[
 ];
 
 /* ---------- shared blocks ---------- */
+/* === module: light colour preview ===
+   One room photo under warm, natural and cool white light, with a dimmer. An illustration: the photo is tinted and darkened, nothing else.
+   Markup: lightLab(). Script: the hook at the end of this block. Styles: "module: light colour preview" in style.css. */
+var LC=[['Warm',3000,'#ffc58a','Warm white (3000K) feels cosy for bedrooms and living rooms.'],
+        ['Natural',4000,'#fff1dd','Natural white (4000K) suits kitchens and study tables.'],
+        ['Cool',6500,'#d6e6ff','Cool white (6500K) is bright for offices and shops.']];
+function lcAskMsg(i,b){return 'Hi, I\'m looking for '+LC[i][0].toLowerCase()+' white ('+LC[i][1]+'K) lights'+(b<100?' that can be dimmed':'')+'. Can you suggest options?'}
+function lightLab(){
+  return '<section class="sec white lcsec" id="light"><div class="wrap"><div class="lc">'+
+    '<div class="lc-head"><p class="eyebrow">See the difference</p><h2 class="h2">Warm, natural or cool white</h2><p class="lead">Pick a light colour, then dim it to set the mood.</p></div>'+
+    '<div class="lc-photo"><div class="lc-frame">'+img('archroom',false)+'<div class="lc-tint" id="lcTint"></div><div class="lc-dim" id="lcDim"></div></div></div>'+
+    '<div class="lc-side">'+
+      '<div class="lc-seg" role="radiogroup" aria-label="Light colour">'+LC.map(function(x,i){return '<button type="button" role="radio" aria-checked="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-k="'+x[1]+'"><span class="sn"><i style="background:'+x[2]+'"></i>'+x[0]+'</span><span class="sk">'+x[1]+'K</span></button>'}).join('')+'</div>'+
+      '<div class="lc-row"><label for="lcK">Light colour</label><output id="lcKOut" for="lcK">3000K</output></div>'+
+      '<input class="lc-range lc-k" id="lcK" type="range" min="2700" max="6500" step="10" value="3000" aria-valuetext="3000K">'+
+      '<div class="lc-scale" aria-hidden="true"><span>2700K</span><span>6500K</span></div>'+
+      '<div class="lc-row"><label for="lcB">Brightness</label><output id="lcBOut" for="lcB">100%</output></div>'+
+      '<input class="lc-range lc-b" id="lcB" type="range" min="10" max="100" step="1" value="100" aria-valuetext="100 percent">'+
+      '<div class="lc-scale" aria-hidden="true"><span>Dim</span><span>Full</span></div>'+
+      '<p class="lc-say" id="lcSay" aria-live="polite">'+LC[0][3]+'</p>'+
+      '<a class="btn amber" id="lcAsk" href="'+wa(lcAskMsg(0,100))+'" target="_blank" rel="noopener">'+WAI+'Ask for this light</a>'+
+      '<p class="lc-note">Shown as an illustration on one photo. See the real colours switched on at the showroom.</p>'+
+    '</div></div></div></section>';
+}
+HOOKS.push(function(){
+  var range=document.getElementById('lcK');if(!range||range._lc)return;range._lc=1;
+  var dimr=document.getElementById('lcB'),tint=document.getElementById('lcTint'),dim=document.getElementById('lcDim'),
+      im=document.querySelector('.lc-frame img'),kout=document.getElementById('lcKOut'),bout=document.getElementById('lcBOut'),
+      say=document.getElementById('lcSay'),ask=document.getElementById('lcAsk'),
+      radios=[].slice.call(document.querySelectorAll('.lc-seg [role=radio]')),anim=0,idxNow=-1,still=true;
+  try{still=!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  function link(){ask.href=wa(lcAskMsg(idxNow<0?0:idxNow,+dimr.value))}
+  function apply(k){
+    var a,col,br=1,sat=1;
+    if(k<=4000){var w=Math.min(1.2,(4000-k)/1000);col='255,160,60';a=.28*w;sat=1+.05*w}
+    else{var c=(k-4000)/2500;col='140,188,255';a=.38*c;br=1+.08*c;sat=1-.1*c}
+    tint.style.backgroundColor='rgba('+col+','+a.toFixed(3)+')';
+    im.style.filter=a<.004?'none':'brightness('+br.toFixed(3)+') saturate('+sat.toFixed(3)+')';
+    var kr=Math.round(k/50)*50,idx=k<3500?0:(k<5250?1:2);
+    kout.textContent=kr+'K';range.setAttribute('aria-valuetext',kr+'K');
+    if(idx!==idxNow){idxNow=idx;
+      radios.forEach(function(r,i){r.setAttribute('aria-checked',i===idx?'true':'false');r.tabIndex=i===idx?0:-1});
+      say.textContent=LC[idx][3];link()}
+  }
+  function dimTo(b){dim.style.opacity=((100-b)/90*.66).toFixed(3);bout.textContent=b+'%';dimr.setAttribute('aria-valuetext',b+' percent');link()}
+  function glide(to){
+    if(anim)cancelAnimationFrame(anim);
+    var from=+range.value;
+    if(still||document.documentElement.classList.contains('still')||from===to){range.value=to;apply(to);return}
+    var t0=0;
+    anim=requestAnimationFrame(function step(now){
+      if(!t0)t0=now;
+      var p=Math.min(1,(now-t0)/400),e=1-Math.pow(1-p,3),k=from+(to-from)*e;
+      range.value=Math.round(k);apply(k);
+      anim=p<1?requestAnimationFrame(step):0});
+  }
+  radios.forEach(function(r,i){
+    r.addEventListener('click',function(){glide(+r.getAttribute('data-k'))});
+    r.addEventListener('keydown',function(e){
+      var d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:0,j=-1;
+      if(d)j=(i+d+radios.length)%radios.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=radios.length-1;
+      if(j<0)return;
+      e.preventDefault();radios[j].focus();glide(+radios[j].getAttribute('data-k'))});
+  });
+  range.addEventListener('input',function(){if(anim){cancelAnimationFrame(anim);anim=0}apply(+range.value)});
+  dimr.addEventListener('input',function(){dimTo(+dimr.value)});
+  apply(+range.value);dimTo(+dimr.value);
+});
+
 function ctaBlock(title,text,msg){
   return '<div class="cta"><div><h3>'+title+'</h3><p>'+text+'</p></div><div class="btns"><a class="btn amber" href="#/quote">Get a quote '+ic('arrowUR')+'</a><a class="btn glass" href="'+wa(msg||'Hi, I\'d like to ask about some lights.')+'" target="_blank" rel="noopener">WhatsApp us</a></div></div>';
 }
@@ -381,6 +450,7 @@ function home(){
   '</div>'+
   homeIntro()+
   homeBrands()+
+  lightLab()+
   '<section class="sec"><div class="wrap">'+
     '<div class="head"><p class="eyebrow">Browse by category</p><h2 class="h2">What are you looking for?</h2></div>'+
     '<div class="cats">'+BROWSE.map(function(b){return '<a class="cat" href="'+b[2]+'"><span class="ico">'+ic(b[0])+'</span><b>'+b[1]+'</b><span class="go">'+ic('arrowR')+'</span></a>'}).join('')+'</div>'+
@@ -433,6 +503,7 @@ function category(id,q){
     '<div class="grid"><div><p class="eyebrow">Category</p><h1 class="h1">'+c.name+'.</h1><p class="lead">'+c.desc+'</p></div>'+
     '<div class="pic">'+img(c.hero||c.img,true)+'</div></div></div></section>'+
   (c.subs?'<section class="subsec"><div class="wrap"><h2 class="h3">Shop by type</h2><div class="subcats">'+c.subs.map(function(t){return '<a href="#/c/'+c.id+'?f='+t[0]+'" data-sub="'+t[0]+'">'+img(t[1],false,t[2])+'<span>'+t[2]+' '+ic('arrowR')+'</span></a>'}).join('')+'</div></div></section>':'')+
+  (c.id==='architectural'&&f==='all'?lightLab():'')+
   '<div class="filter"><div class="wrap"><span class="lbl">'+(c.items||c.subs?'Show:':'Brand:')+'</span>'+
     c.chips.map(function(ch){return '<button class="chip" type="button" data-f="'+ch[0]+'" aria-pressed="'+(ch[0]===f)+'">'+ch[1]+'</button>'}).join('')+'</div></div>'+slot('catbar',c)+
   '<section class="sec" style="padding-top:44px"><div class="wrap">'+

@@ -867,3 +867,48 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
 .form{grid-template-columns:minmax(0,1fr)}
 @media(max-width:599px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:359px){.form .btn{padding:0 12px;font-size:14.5px;gap:6px}}
+
+/* === module: light colour preview === */
+.lcsec{padding:48px 0}
+.lc{display:grid;gap:20px}
+.lc-head .h2{margin-bottom:8px}
+.lc-head .lead{font-size:16.5px}
+.lc-frame{position:relative;aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden;background:#e2e8f0;isolation:isolate}
+.lc-frame img{width:100%;height:100%;object-fit:cover}
+.lc-tint,.lc-dim{position:absolute;inset:0;pointer-events:none}
+.lc-tint{mix-blend-mode:multiply;background-color:rgba(255,160,60,.28)}
+.lc-dim{background:#05070c;opacity:0}
+.lc-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#fff}
+.lc-seg button{position:relative;display:grid;align-content:center;gap:3px;min-height:62px;margin:0;padding:10px 12px;border:0;background:none;color:var(--mute);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lc-seg button+button{border-left:1px solid var(--line)}
+.lc-seg .sn{display:flex;align-items:center;gap:8px;font-family:var(--head);font-weight:600;font-size:16px;line-height:1.2}
+.lc-seg .sn i{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(15,23,42,.18)}
+.lc-seg .sk{padding-left:19px;font-size:13px;line-height:1.2;font-variant-numeric:tabular-nums}
+.lc-seg button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--amber);opacity:0}
+.lc-seg button[aria-checked=true]{color:var(--ink);background:#fffbeb}
+.lc-seg button[aria-checked=true]::after{opacity:1}
+.lc-seg button:focus-visible{outline-offset:-3px}
+.lc-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:18px}
+.lc-row label{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#475569}
+.lc-row output{font-family:var(--head);font-weight:700;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums}
+.lc-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;padding:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.lc-range::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#ffb45e,#fff0db 34%,#cfe2ff)}
+.lc-range::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#ffb45e,#fff0db 34%,#cfe2ff)}
+.lc-b::-webkit-slider-runnable-track{background:linear-gradient(90deg,#334155,#fde68a)}
+.lc-b::-moz-range-track{background:linear-gradient(90deg,#334155,#fde68a)}
+.lc-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:2px solid var(--navy);box-shadow:0 2px 8px rgba(15,23,42,.25)}
+.lc-range::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--navy);box-shadow:0 2px 8px rgba(15,23,42,.25)}
+.lc-range:focus-visible{outline:none}
+.lc-range:focus-visible::-webkit-slider-thumb{outline:2px solid var(--amber);outline-offset:3px}
+.lc-range:focus-visible::-moz-range-thumb{outline:2px solid var(--amber);outline-offset:3px}
+.lc-scale{display:flex;justify-content:space-between;margin-top:-4px;font-size:12.5px;line-height:1;color:var(--mute);font-variant-numeric:tabular-nums}
+.lc-say{margin-top:20px;font-size:17px;line-height:1.5;color:var(--ink);min-height:3em}
+.lc-side .btn{margin-top:14px}
+.lc-note{margin-top:12px;font-size:14px;line-height:1.5;color:var(--mute)}
+@media(max-width:599px){.lc-side .btn{width:100%}}
+@media(min-width:900px){
+  .lcsec{padding:72px 0}
+  .lc{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"photo head" "photo side";column-gap:56px;row-gap:22px;align-items:start}
+  .lc-head{grid-area:head}.lc-photo{grid-area:photo}.lc-side{grid-area:side}
+  .lc-photo{align-self:start}
+}
