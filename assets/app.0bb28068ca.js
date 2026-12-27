@@ -420,6 +420,103 @@ function tg9Band(home){
     '<div class="tg9-pics">'+pics.map(function(x){return '<a href="#/p/'+x[0]+'"><img src="img/p/'+x[0]+'.jpg" width="800" height="800" alt="Norisys TG9 toggle switches, '+x[1].toLowerCase()+'" loading="lazy" decoding="async"><span>'+x[1]+'</span></a>'}).join('')+'</div>'+
     '</div></section>';
 }
+/* ---- BLDC savings calculator. Same figures as the BLDC guide: about 75 W for a regular fan, about 30 W for a BLDC fan. ---- */
+var BS={reg:75,bldc:30,fans:3,hrs:10,rate:10};
+function inrL(n){var t=String(Math.round(n)),l=t.slice(-3),r=t.slice(0,-3);return '\u20b9'+(r?r.replace(/\B(?=(\d{2})+(?!\d))/g,',')+',':'')+l}
+function bsCalc(f,h,r){var u=f*h*365*(BS.reg-BS.bldc)/1000,m=u*r;return {u:Math.round(u/10)*10,m:m<1000?Math.round(m/10)*10:Math.round(m/100)*100}}
+function bsMsg(f){return 'Hi, I want to change '+f+(f===1?' fan':' fans')+' to BLDC. Can you suggest models and prices?'}
+function saveCalc(inner){
+  var d=bsCalc(BS.fans,BS.hrs,BS.rate);
+  function row(k,lab,min,max,val,out){return '<div class="lc-row"><label for="bs-'+k+'">'+lab+'</label><output data-bso="'+k+'">'+out+'</output></div><input class="lc-range bs-range" id="bs-'+k+'" data-bs="'+k+'" type="range" min="'+min+'" max="'+max+'" step="1" value="'+val+'" aria-label="'+lab+'">'}
+  var body='<div class="bs"><div class="bs-head"><p class="eyebrow">BLDC savings calculator</p><h2 class="h2">How much can BLDC fans save you?</h2>'+
+      '<p class="lead">Set your fans, hours and electricity rate. The saving is against regular fans.</p></div>'+
+    '<div class="bs-in">'+row('fans','Fans',1,12,BS.fans,BS.fans+' fans')+row('hrs','Hours a day',1,24,BS.hrs,BS.hrs+' hours')+row('rate','Rate per unit',4,20,BS.rate,'\u20b9'+BS.rate)+'</div>'+
+    '<div class="bs-out"><p class="bs-k">You save about</p><p class="bs-big"><b data-bsv="m">'+inrL(d.m)+'</b> a year</p>'+
+      '<p class="bs-sub">About <span data-bsv="u">'+d.u+'</span> units less on your bill each year.</p>'+
+      '<a class="btn amber" data-bsv="wa" href="'+wa(bsMsg(BS.fans))+'" target="_blank" rel="noopener">'+WAI+'Ask for BLDC fans</a>'+
+      (inner?'':'<a class="more bs-more" href="#/journal/bldc-fan-vs-regular-fan">Read the BLDC guide '+ic('arrowR')+'</a>')+'</div>'+
+    '<p class="bs-note">Based on about '+BS.reg+' W for a regular fan and about '+BS.bldc+' W for a BLDC fan at full speed. Fans often run slower, so take this as the upper end. Your rate per unit is on your electricity bill.</p></div>';
+  return inner?'<div class="bswrap in" id="save">'+body+'</div>':'<section class="bswrap" id="save"><div class="wrap">'+body+'</div></section>';
+}
+HOOKS.push(function(){
+  var boxes=document.querySelectorAll('.bs');
+  for(var i=0;i<boxes.length;i++)(function(box){
+    if(box._bs)return; box._bs=1;
+    function g(k){return box.querySelector('[data-bs="'+k+'"]')}
+    function upd(){
+      var f=+g('fans').value,h=+g('hrs').value,r=+g('rate').value,d=bsCalc(f,h,r);
+      box.querySelector('[data-bso="fans"]').textContent=f+(f===1?' fan':' fans');
+      box.querySelector('[data-bso="hrs"]').textContent=h+(h===1?' hour':' hours');
+      box.querySelector('[data-bso="rate"]').textContent='\u20b9'+r;
+      box.querySelector('[data-bsv="m"]').textContent=inrL(d.m);
+      box.querySelector('[data-bsv="u"]').textContent=String(d.u).replace(/(\d)(?=(\d{3})+$)/,'$1,');
+      box.querySelector('[data-bsv="wa"]').href=wa(bsMsg(f));
+    }
+    ['fans','hrs','rate'].forEach(function(k){var el=g(k);el.addEventListener('input',upd);el.addEventListener('change',upd)});
+    upd();
+  })(boxes[i]);
+});
+
+/* ---- Shop by room: pick a room, see the kinds of light and fittings that suit it. Every tile opens a page that already exists. ---- */
+var ROOMS=[
+ ['living','Living room',[['Chandeliers','#/c/decorative?f=chandeliers','sub-chandelier'],['Magnetic track lights','#/c/architectural?f=track','at-track'],['LED strips for coves','#/c/architectural?f=strips','at-strip'],['Ceiling fans','#/c/fans?f=ceiling','fans']],'living-room-lighting','Living room lighting guide'],
+ ['bedroom','Bedroom',[['Wall lights','#/c/decorative?f=wall','sub-wall'],['Table and floor lamps','#/c/decorative?f=lamps','sub-lamp'],['Downlights','#/c/architectural?f=down','at-down'],['Ceiling fans','#/c/fans?f=ceiling','fans']],'bedroom-lighting','Bedroom lighting guide'],
+ ['kitchen','Kitchen',[['Profile lights','#/c/architectural?f=profile','at-profile'],['COB lights','#/c/architectural?f=cob','at-cob'],['Pendant lights','#/c/decorative?f=pendants','sub-pendant'],['Exhaust fans','#/c/fans?f=exhaust','p/fan-wadbros-bpt-small-ceiling-exhaust-fan']],'kitchen-lighting','Kitchen lighting guide'],
+ ['bathroom','Bathroom',[['Geysers','#/c/geysers','geysers'],['Exhaust fans','#/c/fans?f=exhaust','p/fan-wadbros-bpt-small-ceiling-exhaust-fan'],['Downlights','#/c/architectural?f=down','at-down'],['Wall lights','#/c/decorative?f=wall','sub-wall']],'geyser-size-guide','Geyser size guide'],
+ ['outdoor','Balcony and garden',[['Flood lights','#/c/outdoor?f=flood','od-flood'],['Bollard lights','#/c/outdoor?f=bollard','od-bollard'],['Spike lights','#/c/outdoor?f=spike','od-spike'],['Solar wall lights','#/c/solar?f=wall','sl-wall']],'outdoor-lights-ip-rating','Outdoor lights and IP rating guide'],
+ ['study','Study or office',[['Panel lights','#/c/office?f=panel','of-panel'],['Suspended hanging lights','#/c/office?f=suspended','of-suspended'],['Table and floor lamps','#/c/decorative?f=lamps','sub-lamp'],['Switches','#/c/switches','switches']],'how-many-lights-per-room','How many lights a room needs']
+];
+function shopRooms(){
+  return '<section class="sec rooms" id="rooms"><div class="wrap">'+
+    '<div class="head"><p class="eyebrow">Shop by room</p><h2 class="h2">Pick a room. See what suits it.</h2></div>'+
+    '<div class="rm-tabs" role="tablist" aria-label="Rooms">'+ROOMS.map(function(r,i){return '<button class="rm-tab" type="button" role="tab" id="rmt-'+r[0]+'" aria-controls="rmp-'+r[0]+'" aria-selected="'+(i===0)+'" data-room="'+r[0]+'"'+(i?' tabindex="-1"':'')+'>'+r[1]+'</button>'}).join('')+'</div>'+
+    ROOMS.map(function(r,i){return '<div class="rm-p" role="tabpanel" id="rmp-'+r[0]+'" aria-labelledby="rmt-'+r[0]+'"'+(i?' hidden':'')+'>'+
+      '<div class="subcats rm-grid">'+r[2].map(function(t){return '<a href="'+t[1]+'">'+img(t[2],false,t[0]+' for the '+r[1].toLowerCase())+'<span>'+t[0]+' '+ic('arrowR')+'</span></a>'}).join('')+'</div>'+
+      (post(r[3])?'<a class="more rm-guide" href="#/journal/'+r[3]+'">'+r[4]+' '+ic('arrowR')+'</a>':'')+'</div>'}).join('')+
+  '</div></section>';
+}
+BOOT.push(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.rm-tab'):null; if(!b)return;
+    var box=b.parentNode,tabs=box.querySelectorAll('.rm-tab'),sec=box.parentNode;
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===b;tabs[i].setAttribute('aria-selected',on);if(on)tabs[i].removeAttribute('tabindex');else tabs[i].setAttribute('tabindex','-1');
+      var p=sec.querySelector('#rmp-'+tabs[i].getAttribute('data-room'));if(p)p.hidden=!on}
+  });
+  document.addEventListener('keydown',function(e){
+    var b=e.target&&e.target.classList&&e.target.classList.contains('rm-tab')?e.target:null; if(!b||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;
+    var tabs=[].slice.call(b.parentNode.querySelectorAll('.rm-tab')),i=tabs.indexOf(b),n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];
+    n.focus();n.click();e.preventDefault();
+  });
+});
+
+/* ---- Switch plate finish preview: a drawn plate on a wall colour. No brand, no product claim, only how a finish sits on a wall. ---- */
+var PFW=[['White','#f6f4ef'],['Cream','#eadfc8'],['Sage green','#a9b8a0'],['Sky blue','#a9c3d6'],['Terracotta','#c98463'],['Charcoal','#3b4046']];
+var PFF=[['white','White'],['grey','Grey'],['graphite','Graphite'],['gold','Gold']];
+function pfMsg(f){return 'Hi, I\'m looking for '+f.toLowerCase()+' switch plates. Can you suggest options?'}
+function plateLab(){
+  return '<section class="pfsec" id="finish"><div class="wrap"><div class="pf">'+
+    '<div class="pf-head"><p class="eyebrow">Try a finish</p><h2 class="h2">Which plate suits your wall?</h2><p class="lead">Pick your wall colour and a plate finish to see them together.</p></div>'+
+    '<div class="pf-stage"><div class="pf-wall" data-pfwall style="--wall:'+PFW[0][1]+'"><div class="pf-plate" data-pfplate data-fin="graphite"><i class="pf-sw"></i><i class="pf-sw"></i><i class="pf-sk"><b></b><b></b><b></b></i></div></div></div>'+
+    '<div class="pf-side"><p class="pf-lbl" id="pf-wl">Wall colour</p><div class="pf-sws" role="group" aria-labelledby="pf-wl">'+PFW.map(function(w,i){return '<button class="pf-swatch" type="button" data-pfw="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+w[0]+' wall" title="'+w[0]+'" style="--c:'+w[1]+'"></button>'}).join('')+'</div>'+
+      '<p class="pf-lbl" id="pf-fl">Plate finish</p><div class="pf-fins" role="group" aria-labelledby="pf-fl">'+PFF.map(function(f){return '<button class="pf-fin" type="button" data-pff="'+f[0]+'" aria-pressed="'+(f[0]==='graphite')+'">'+f[1]+'</button>'}).join('')+'</div>'+
+      '<p class="pf-say" data-pfsay aria-live="polite">Graphite plate on a white wall.</p>'+
+      '<a class="btn amber" data-pfwa href="'+wa(pfMsg('Graphite'))+'" target="_blank" rel="noopener">'+WAI+'Ask for this finish</a>'+
+      '<p class="lc-note">A screen shows colours only roughly. See the real finishes on the display wall at the showroom.</p></div>'+
+  '</div></div></section>';
+}
+BOOT.push(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.pf-swatch,.pf-fin'):null; if(!b)return;
+    var box=b.closest('.pf'); if(!box)return;
+    var grp=b.parentNode.children; for(var i=0;i<grp.length;i++)grp[i].setAttribute('aria-pressed',grp[i]===b);
+    var w=box.querySelector('.pf-swatch[aria-pressed="true"]'),f=box.querySelector('.pf-fin[aria-pressed="true"]');
+    var wi=PFW[+w.getAttribute('data-pfw')],fi=f.getAttribute('data-pff'),fl=f.textContent;
+    box.querySelector('[data-pfwall]').style.setProperty('--wall',wi[1]);
+    box.querySelector('[data-pfplate]').setAttribute('data-fin',fi);
+    box.querySelector('[data-pfsay]').textContent=fl+' plate on a '+wi[0].toLowerCase()+' wall.';
+    box.querySelector('[data-pfwa]').href=wa(pfMsg(fl));
+  });
+});
 function ctaBlock(title,text,msg){
   return '<div class="cta"><div><h3>'+title+'</h3><p>'+text+'</p></div><div class="btns"><a class="btn amber" href="#/quote">Get a quote '+ic('arrowUR')+'</a><a class="btn glass" href="'+wa(msg||'Hi, I\'d like to ask about some lights.')+'" target="_blank" rel="noopener">WhatsApp us</a></div></div>';
 }
@@ -462,6 +559,7 @@ function home(){
   '</div>'+
   homeIntro()+
   homeBrands()+
+  shopRooms()+
   lightLab()+
   tg9Band(true)+
   '<section class="sec"><div class="wrap">'+
@@ -472,6 +570,7 @@ function home(){
   '<section class="sec white" style="padding-top:56px"><div class="wrap">'+
     '<div class="head row"><div><p class="eyebrow">Fans on display</p><h2 class="h2">Fans from Atomberg, Havells, Crompton, Orient and more. <span class="soft">'+PRODUCTS.filter(function(x){return x.cat==='fans'}).length+' models.</span></h2></div><a class="more" href="#/c/fans">See all fans '+ic('arrowR')+'</a></div>'+
     '<div class="grid4">'+['emperion-magna','havells-neoma-underlight-ceiling-fan','crompton-blossom-smart-ceiling-fan','orient-aerosense-ul-ceiling-fan'].map(function(i){return prodCard(prod(i))}).join('')+'</div>'+
+    saveCalc(true)+
   '</div></section>'+
   '<section class="white trust-band"><div class="wrap">'+trust()+'</div></section>'+
   homeReviews()+
@@ -520,6 +619,8 @@ function category(id,q){
   (c.subs?'<section class="subsec"><div class="wrap"><h2 class="h3">Shop by type</h2><div class="subcats">'+c.subs.map(function(t){return '<a href="#/c/'+c.id+'?f='+t[0]+'" data-sub="'+t[0]+'">'+img(t[1],false,t[2])+'<span>'+t[2]+' '+ic('arrowR')+'</span></a>'}).join('')+'</div></div></section>':'')+
   (c.id==='architectural'&&f==='all'?lightLab():'')+
   (c.id==='switches'?tg9Band():'')+
+  (c.id==='switches'?plateLab():'')+
+  (c.id==='fans'?saveCalc():'')+
   '<div class="filter"><div class="wrap"><span class="lbl">'+(c.items||c.subs?'Show:':'Brand:')+'</span>'+
     c.chips.map(function(ch){return '<button class="chip" type="button" data-f="'+ch[0]+'" aria-pressed="'+(ch[0]===f)+'">'+ch[1]+'</button>'}).join('')+'</div></div>'+slot('catbar',c)+
   '<section class="sec" style="padding-top:44px"><div class="wrap">'+
@@ -702,7 +803,7 @@ function article(id){
   var more=POSTS.filter(function(x){return x.id!==p.id}).slice(0,3);
   return '<section class="phead" style="padding-bottom:24px"><div class="wrap"><div class="art"><a class="back" href="#/journal">'+ic('arrowL')+'Back to journal</a>'+
     '<p class="eyebrow" style="margin-top:28px">'+p.tag+(p.date?' · '+p.date:'')+'</p><h1 class="h1" style="font-size:clamp(32px,4.6vw,46px)">'+p.title+'</h1>'+
-    '<div class="cover'+sqcls(p.img)+'">'+sqfill(p.img)+img(p.img,true,sqpic(p.img)&&!IMG[p.img]?p.title:'')+'</div><div class="prose">'+p.body+'</div></div></div></section>'+
+    '<div class="cover'+sqcls(p.img)+'">'+sqfill(p.img)+img(p.img,true,sqpic(p.img)&&!IMG[p.img]?p.title:'')+'</div><div class="prose">'+p.body+'</div>'+(p.id==='bldc-fan-vs-regular-fan'?saveCalc(true):'')+'</div></div></section>'+
   '<section class="sec" style="padding-top:40px"><div class="wrap">'+ctaBlock('Want to see it in person?','Visit the showroom in Vashi, open every day from 10 am to 10 pm, or ask us on WhatsApp.')+
     '<div class="head" style="margin-top:56px"><h2 class="h3" style="margin:0">More from the journal</h2></div><div class="posts">'+more.map(postCard).join('')+'</div></div></section>';
 }
