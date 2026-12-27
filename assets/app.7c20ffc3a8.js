@@ -2167,6 +2167,36 @@ document.addEventListener('input',function(e){var t=e.target;if(!t)return;
   if(t.id==='srchIn'){clearTimeout(AN_ST);AN_ST=setTimeout(function(){var q=t.value.replace(/\s+/g,' ').trim().toLowerCase().slice(0,60);if(q.length>=3&&!/\d{6,}|@/.test(q))AN.ev('search',{search_term:q})},1600);return}
   var tool=t.closest?(t.closest('#light')?'light_colour_preview':t.closest('#save,.bs')?'bldc_savings_calculator':null):null;
   if(tool&&!AN_TOOL[tool+location.pathname]){AN_TOOL[tool+location.pathname]=1;AN.ev('tool_use',{tool:tool})}},true);
+/* ---------- module: glow ---------- */
+/* a spotlight that follows the mouse over the home tiles and the navy banners (mouse only), and a reading bar on guides */
+var glProg=null,glArt=null,glTick=0;
+function glScroll(){
+  if(glTick||!glArt)return;glTick=1;
+  (window.requestAnimationFrame||function(f){setTimeout(f,16)})(function(){glTick=0;
+    if(!glArt||!glProg)return;
+    var b=glArt.getBoundingClientRect(),vh=window.innerHeight||600,top=moHdr?moHdr.offsetHeight:60,span=b.height-(vh-top)*.7;
+    var k=span>0?Math.min(1,Math.max(0,(top-b.top)/span)):0;
+    glProg.style.transform='scaleX('+k.toFixed(4)+')';
+  });
+}
+BOOT.push(function(){
+  var h=document.querySelector('.hdr');
+  if(h){glProg=document.createElement('i');glProg.className='rprog';glProg.setAttribute('aria-hidden','true');h.appendChild(glProg)}
+  window.addEventListener('scroll',glScroll,{passive:true});
+  window.addEventListener('resize',glScroll);
+  var fine=false;try{fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches}catch(e){}
+  if(!fine||!window.requestAnimationFrame)return;
+  var raf=0,last=null;
+  app.addEventListener('pointermove',function(e){last=e;if(raf)return;raf=requestAnimationFrame(function(){raf=0;
+    try{var t=last.target&&last.target.closest?last.target.closest('.wall a,.cta'):null;if(!t)return;
+      var b=t.getBoundingClientRect();t.style.setProperty('--mx',Math.round(last.clientX-b.left)+'px');t.style.setProperty('--my',Math.round(last.clientY-b.top)+'px')}catch(x){}})},{passive:true});
+});
+HOOKS.push(function(r){
+  glArt=(r&&r.p&&r.p[0]==='journal'&&r.p[1])?app.querySelector('.art'):null;
+  if(glProg){glProg.classList[glArt?'add':'remove']('on');glProg.style.transform='scaleX(0)'}
+  glScroll();
+});
+
 BOOT.forEach(function(f){try{f()}catch(e){console.error(e)}});
 render();
 })();

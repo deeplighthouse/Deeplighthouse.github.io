@@ -1077,3 +1077,79 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
 .glance dt{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:2px}
 .glance dd{margin:0;color:var(--ink);font-size:15.5px}
 .glance a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+
+/* === module: glow === */
+/* Visual polish in the showroom's own theme: warm light. Nothing here hides or fades page content when a page loads,
+   and anything that moves by itself sits under prefers-reduced-motion:no-preference. */
+
+/* warm light behind the home intro */
+.hintro{background:radial-gradient(70% 110% at 0% 0%,rgba(251,191,36,.18),rgba(251,191,36,0) 62%),radial-gradient(circle at 100% 100%,rgba(245,158,11,.1),rgba(245,158,11,0) 44%),#fff}
+
+/* the same warm light at the top of every inner page */
+#app>div>section:first-child{background-image:radial-gradient(900px 380px at 0% 0%,rgba(251,191,36,.14),rgba(251,191,36,0) 70%);background-repeat:no-repeat}
+
+/* a short amber rule before section labels */
+.head .eyebrow::before,.hintro .eyebrow::before,#app>div>section:first-child .eyebrow::before{content:"";display:inline-block;position:relative;top:-1px;width:22px;height:2px;margin-right:10px;border-radius:2px;background:linear-gradient(90deg,#f59e0b,#fbbf24);vertical-align:middle}
+
+/* the three promises: a dark band with lit icons */
+section.trust-band{position:relative;overflow:hidden;border:0;padding:36px 0;background:radial-gradient(60% 150% at 88% 0%,rgba(245,158,11,.24),rgba(245,158,11,0) 60%),linear-gradient(135deg,#0f172a 0%,#1e293b 100%)}
+.trust-band .trust b{color:#fff}
+.trust-band .trust span{color:#cbd5e1}
+.trust-band .trust .ico{background:rgba(245,158,11,.16);color:#fbbf24;box-shadow:0 0 0 1px rgba(251,191,36,.3),0 0 22px rgba(245,158,11,.36)}
+
+/* navy banners: a pool of warm light, and a spotlight under the mouse */
+.cta{position:relative;overflow:hidden;isolation:isolate}
+.cta::before{content:"";position:absolute;z-index:-1;left:-14%;top:-46%;width:72%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(closest-side,rgba(245,158,11,.34),rgba(245,158,11,0));pointer-events:none}
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(320px circle at var(--mx,-999px) var(--my,-999px),rgba(251,191,36,.2),rgba(251,191,36,0) 70%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+
+/* home tiles light up under the finger or the mouse */
+.wall a::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,240,200,.3),rgba(255,240,200,0) 72%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.wall a:active::before{opacity:1;transition-duration:.05s}
+
+/* the amber button: soft glow, and a band of shine */
+.btn.amber{position:relative;overflow:hidden;box-shadow:0 6px 16px rgba(245,158,11,.26)}
+.btn.amber::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0));transform:translateX(-170%) skewX(-18deg);pointer-events:none}
+
+@media(max-width:359px){.hbtns .btn{padding:0 8px;gap:6px;font-size:14.5px}}
+
+/* the Google score in gold */
+.score b{background:linear-gradient(180deg,#d97706,#92400e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#b45309}
+
+/* guides: how far down the page you are */
+.rprog{position:absolute;left:0;right:0;bottom:-3px;height:3px;display:none;background:linear-gradient(90deg,#f59e0b,#fbbf24);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.rprog.on{display:block}
+@media print{.rprog{display:none!important}}
+
+@keyframes dlhDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(120%,45%,0)}}
+@keyframes dlhHalo{from{box-shadow:0 0 0 1px rgba(251,191,36,.24),0 0 12px rgba(245,158,11,.2)}to{box-shadow:0 0 0 1px rgba(251,191,36,.42),0 0 30px rgba(245,158,11,.52)}}
+@keyframes dlhSheen{0%,84%{transform:translateX(-170%) skewX(-18deg)}100%{transform:translateX(430%) skewX(-18deg)}}
+@keyframes dlhSheenOnce{from{transform:translateX(-170%) skewX(-18deg)}to{transform:translateX(430%) skewX(-18deg)}}
+
+@media (prefers-reduced-motion:no-preference){
+  .cta::before{animation:dlhDrift 16s ease-in-out infinite alternate}
+  .trust-band .trust .ico{animation:dlhHalo 3.2s ease-in-out infinite alternate}
+  .trust-band .trust div:nth-child(2) .ico{animation-delay:-1.1s}
+  .trust-band .trust div:nth-child(3) .ico{animation-delay:-2.2s}
+  .hbtns .btn.amber::after,.cta .btn.amber::after{animation:dlhSheen 7s ease-in-out infinite}
+  .cta .btn.amber::after{animation-delay:-3s}
+}
+@media (hover:hover){
+  .wall a:hover::before,.cta:hover::after{opacity:1}
+  .wall a .chip-lbl{transition:background .2s,transform .2s}
+  .wall a:hover .chip-lbl{background:#fbbf24}
+  .cat .go{transition:transform .2s,color .2s}
+  .cat:hover .go{color:var(--amber-d)}
+  .cat:hover .ico{background:#fde68a}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .wall a:hover img{transform:scale(1.06)}
+  .wall a:hover .chip-lbl{transform:translateY(-2px)}
+  .wall a .chip-lbl svg{transition:transform .2s}
+  .wall a:hover .chip-lbl svg{transform:translateX(3px)}
+  .item .ph img,.post .ph img{transition:transform .6s cubic-bezier(.22,.7,.2,1)}
+  .item:hover .ph img,.post:hover .ph img{transform:scale(1.05)}
+  .cat .ico{transition:transform .2s,background .2s}
+  .cat:hover .ico{transform:scale(1.08)}
+  .cat:hover .go{transform:translateX(3px)}
+  .btn.amber:hover::after{animation:dlhSheenOnce .8s ease}
+}
