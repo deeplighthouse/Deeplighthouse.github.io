@@ -359,7 +359,7 @@ function openNow(){
 /* ---------- pages ---------- */
 function home(){
   var n=0;
-  function tile(cls,k,label,href){return '<a class="'+cls+'" href="'+href+'" style="--i:'+(n++)+'">'+img(k,true)+'<span class="chip-lbl">'+label+' '+ic('arrowR')+'</span></a>'}
+  function tile(cls,k,label,href){return '<a class="'+cls+'" href="'+href+'" style="--i:'+(n++)+'">'+img(k,n<=5)+'<span class="chip-lbl">'+label+' '+ic('arrowR')+'</span></a>'}
   return '<div class="hint"><p>'+ic('sparkle')+'<span class="d">Tap a collection to explore</span></p></div>'+
   '<div class="wall">'+
     tile('a','brass','Decorative lighting','#/c/decorative')+
@@ -421,7 +421,7 @@ function category(id,q){
   var bcard=function(b){var m='Hi, can you share the latest '+b+' '+(c.lc||c.name.toLowerCase())+' catalogue and prices?';
     var cat=(CATALOGUES[c.id]||{})[b];
     var link=cat?'<a href="#/cat/'+cat+'">'+ic('doc')+'View catalogue</a>':'<a href="'+wa(m)+'" target="_blank" rel="noopener">'+WAI+'Catalogue</a>';
-    return '<article class="item" data-tag="'+b+'"><div class="word'+(LOGOS[b]?' logo':'')+'">'+(LOGOS[b]?'<img src="img/brands/'+LOGOS[b]+'.png" alt="'+b+' logo" loading="lazy">':b)+'</div><div class="bd"><h4>'+b+'</h4><p>'+(c.id==='led'?'Full catalogue on this site.':(c.id==='architectural'?'Ask us for the latest catalogue.':'On display at the showroom.'))+'</p><div class="ft">'+link+'<span>Ask price</span></div></div></article>'};
+    return '<article class="item" data-tag="'+b+'"><div class="word'+(LOGOS[b]?' logo':'')+'">'+(LOGOS[b]?'<img src="img/brands/'+LOGOS[b]+'.webp" alt="'+b+' logo" loading="lazy">':b)+'</div><div class="bd"><h4>'+b+'</h4><p>'+(c.id==='led'?'Full catalogue on this site.':(c.id==='architectural'?'Ask us for the latest catalogue.':'On display at the showroom.'))+'</p><div class="ft">'+link+'<span>Ask price</span></div></div></article>'};
   var brands=c.brands?c.brands.map(bcard).join(''):'';
   var brands2=c.brands2?c.brands2.map(bcard).join(''):'';
   return '<section class="phead"><div class="wrap"><a class="back" href="#/">'+ic('arrowL')+'Back to home</a>'+
@@ -1300,7 +1300,7 @@ function homeBrandList(){
 }
 function homeBrands(){
   var bs=homeBrandList();
-  function li(b,copy){return '<li'+(copy?' aria-hidden="true"':'')+'><img src="img/brands/'+LOGOS[b]+'.png" width="112" height="44" alt="'+(copy?'':b)+'" loading="lazy" decoding="async"></li>'}
+  function li(b,copy){return '<li'+(copy?' aria-hidden="true"':'')+'><img src="img/brands/'+LOGOS[b]+'.webp" width="112" height="44" alt="'+(copy?'':b)+'" loading="lazy" decoding="async"></li>'}
   return '<section class="hbrands"><div class="wrap"><h2>Brands on display</h2></div>'+
     '<div class="bmarq" tabindex="0" role="region" aria-label="Brands on display">'+
       '<ul class="btrack" style="--n:'+bs.length+'">'+bs.map(function(b){return li(b)}).join('')+bs.map(function(b){return li(b,true)}).join('')+'</ul>'+
