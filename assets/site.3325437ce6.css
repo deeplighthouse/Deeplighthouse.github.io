@@ -780,7 +780,6 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
 .still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
 @media print{.rv{opacity:1!important}.totop{display:none!important}}
 
-@keyframes dlhLamp{0%{opacity:.68}20%{opacity:.16}32%{opacity:.52}50%{opacity:.06}62%{opacity:.26}100%{opacity:0}}
 @keyframes dlhRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes dlhMarq{to{transform:translateX(-50%)}}
 @keyframes dlhPulse{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.8);opacity:0}}
@@ -792,9 +791,6 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
   @view-transition{navigation:auto}
   ::view-transition-old(root){animation-duration:.2s}
   ::view-transition-new(root){animation-duration:.2s}
-
-  /* lights switching on: each wall tile starts under a warm dark veil that flickers away, one tile after another (1.32 s in all) */
-  .wall a::before{content:"";position:absolute;inset:0;background:#160f05;opacity:0;pointer-events:none;animation:dlhLamp .62s ease-out backwards;animation-delay:calc(var(--i,0)*70ms)}
 
   .rvin{animation:dlhRise .5s cubic-bezier(.22,.7,.2,1) both}
 
