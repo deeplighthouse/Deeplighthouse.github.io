@@ -858,6 +858,11 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
 .post .ph.sq,.art .cover.sq{background:#fff}
 .post .ph.sq img,.art .cover.sq img{object-fit:contain}
 .art .cover.sq{border:1px solid var(--line)}
+.post .ph.sq.g,.art .cover.sq.g{background:#f0f2f1}
+.art .cover.sq.g,.art .cover.sq.bl{border:0}
+.sq.bl{position:relative;background:#1f2937}
+.sq.bl .blbg{position:absolute;inset:-28px;background-size:cover;background-position:center;filter:blur(22px) brightness(.92)}
+.sq.bl img{position:relative}
 
 /* enquiry and quote pages fit the narrowest phones */
 .qgrid>*{min-width:0}

@@ -343,7 +343,12 @@ function ctaBlock(title,text,msg){
   return '<div class="cta"><div><h3>'+title+'</h3><p>'+text+'</p></div><div class="btns"><a class="btn amber" href="#/quote">Get a quote '+ic('arrowUR')+'</a><a class="btn glass" href="'+wa(msg||'Hi, I\'d like to ask about some lights.')+'" target="_blank" rel="noopener">WhatsApp us</a></div></div>';
 }
 function sqpic(k){return /^p\//.test(k)||!!(IMG[k]&&IMG[k][0].indexOf('img/p/')===0)}
-function postCard(p){return '<a class="post" href="#/journal/'+p.id+'"><div class="ph'+(sqpic(p.img)?' sq':'')+'">'+img(p.img,false,sqpic(p.img)&&!IMG[p.img]?p.title:'')+'</div><div class="bd"><span class="tag">'+p.tag+'</span><h3>'+p.title+'</h3><p>'+p.sum+'</p><span class="rd">Read '+ic('arrowR')+'</span></div></a>'}
+/* how a square photo sits in a wide cover box: g = studio grey photo on the same grey, w = white product photo on white,
+   any other square photo (a room scene) is shown whole over a soft blurred copy of itself */
+var SQK={fans:'g','p/fan-wadbros-kitchen-star-exhaust-fan':'w'};
+function sqcls(k){if(!sqpic(k))return '';var t=SQK[k]||'bl';return ' sq'+(t==='w'?'':' '+t)}
+function sqfill(k){if(!sqpic(k)||SQK[k])return '';return '<span class="blbg" style="background-image:url('+(IMG[k]?IMG[k][0]:'img/'+k+'.jpg')+')"></span>'}
+function postCard(p){return '<a class="post" href="#/journal/'+p.id+'"><div class="ph'+sqcls(p.img)+'">'+sqfill(p.img)+img(p.img,false,sqpic(p.img)&&!IMG[p.img]?p.title:'')+'</div><div class="bd"><span class="tag">'+p.tag+'</span><h3>'+p.title+'</h3><p>'+p.sum+'</p><span class="rd">Read '+ic('arrowR')+'</span></div></a>'}
 function trust(){
   return '<div class="trust">'+
    '<div><span class="ico">'+ic('bulb')+'</span><p><b>Every light switched on</b><span>See the real colour and glow before you choose.</span></p></div>'+
@@ -581,7 +586,7 @@ function article(id){
   var more=POSTS.filter(function(x){return x.id!==p.id}).slice(0,3);
   return '<section class="phead" style="padding-bottom:24px"><div class="wrap"><div class="art"><a class="back" href="#/journal">'+ic('arrowL')+'Back to journal</a>'+
     '<p class="eyebrow" style="margin-top:28px">'+p.tag+(p.date?' · '+p.date:'')+'</p><h1 class="h1" style="font-size:clamp(32px,4.6vw,46px)">'+p.title+'</h1>'+
-    '<div class="cover'+(sqpic(p.img)?' sq':'')+'">'+img(p.img,true,sqpic(p.img)&&!IMG[p.img]?p.title:'')+'</div><div class="prose">'+p.body+'</div></div></div></section>'+
+    '<div class="cover'+sqcls(p.img)+'">'+sqfill(p.img)+img(p.img,true,sqpic(p.img)&&!IMG[p.img]?p.title:'')+'</div><div class="prose">'+p.body+'</div></div></div></section>'+
   '<section class="sec" style="padding-top:40px"><div class="wrap">'+ctaBlock('Want to see it in person?','Visit the showroom in Vashi, open every day from 10 am to 10 pm, or ask us on WhatsApp.')+
     '<div class="head" style="margin-top:56px"><h2 class="h3" style="margin:0">More from the journal</h2></div><div class="posts">'+more.map(postCard).join('')+'</div></div></section>';
 }
