@@ -1,5 +1,12 @@
 (function(){
 var WA='919137176461';
+/* HOOKS run after every page render with the route {p:[path parts],q:{query}}; BOOT runs once at start-up, before the first render. */
+var HOOKS=[],BOOT=[],CUR=null,PRUNED=false;
+/* SLOTS let a module add HTML at fixed places: card (inside a product card), ppic (inside the product page photo box), pbtns (product page button row), pafter (product page, before the closing banner), catbar (category page, under the filter chips). Each provider is function(x){return html} where x is the product (or the category for catbar). */
+var SLOTS={};
+function slot(n,x){return (SLOTS[n]||[]).map(function(f){try{return f(x)||''}catch(e){console.error(e);return ''}}).join('')}
+function addSlot(n,f){(SLOTS[n]=SLOTS[n]||[]).push(f)}
+function runHooks(r){HOOKS.forEach(function(f){try{f(r)}catch(e){console.error(e)}})}
 function wa(m){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
 var P={solar:'<circle cx="12" cy="6" r="2.5"/><path d="M12 1.5v1M7.5 6h-1M17.5 6h-1M4 13h16l-2 8H6z M9.3 13l-.8 8M14.7 13l.8 8M5 17h14"/>',outdoor:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 9h8M8 12h8M12 16v3M8 21h8"/>',mcb:'<rect x="7" y="2.5" width="10" height="19" rx="1.5"/><rect x="10" y="8" width="4" height="6" rx="1"/><path d="M9.5 5h5M9.5 18h5"/>',wire:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/><path d="M20 12h2.5"/>',geyser:'<rect x="6" y="2.5" width="12" height="17" rx="5"/><circle cx="12" cy="13" r="2.2"/><path d="M9.5 19.5v2M14.5 19.5v2"/>',
  arrowR:'<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -25,7 +32,22 @@ var P={solar:'<circle cx="12" cy="6" r="2.5"/><path d="M12 1.5v1M7.5 6h-1M17.5 6
  eye:'<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
  ruler:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
- close:'<path d="M6 6l12 12M18 6L6 18"/>'
+ close:'<path d="M6 6l12 12M18 6L6 18"/>',
+ office:'<path d="M12 2.5v3.5"/><path d="M5 6h14l1.5 5h-17z"/><path d="M8 14.5l-1 3M12 14.5v3.5M16 14.5l1 3"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+ list:'<path d="M9 4h6v3H9z"/><path d="M9 5.5H6.5A1.5 1.5 0 0 0 5 7v12a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V7a1.5 1.5 0 0 0-1.5-1.5H15"/><path d="M9 12h6M9 16h6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ minus:'<path d="M5 12h14"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ share:'<circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.2 10.9l7-3.7M8.2 13.1l7 3.7"/>',
+ up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+ chevD:'<path d="M6 9l6 6 6-6"/>',
+ trash:'<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/>',
+ route:'<path d="M12 3l9 9-9 9-9-9z"/><path d="M9.5 14.5V12a1 1 0 0 1 1-1H15M13 9l2 2-2 2"/>',
+ home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+ book:'<path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v13H6.5A1.5 1.5 0 0 0 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19v-3"/>',
+ zoom:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/>'
 };
 function ic(n,c){return '<svg class="i'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>'}
 var WAI='<svg class="i f" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
@@ -280,7 +302,7 @@ function prodCard(pr){
   var m=askMsg(pr);
   var line=pr.specs?pr.specs.filter(function(x){return x[0]==='Sweep'||x[0]==='Power'||x[0]==='Wattage'||x[0]==='Length'}).slice(0,2).map(function(x){return x[1]}).join(' · '):'';if(!line)line=pr.intro.split('. ')[0].replace(/\.$/,'')+'.';
   var pic=pr.img?'<a class="ph'+(pr.cat==='fans'?' prodpic':'')+'" href="#/p/'+pr.id+'">'+img(pr.img,false,pr.name)+'</a>':'<a class="word" href="#/p/'+pr.id+'">'+pr.name+'</a>';
-  return '<article class="item" data-tag="'+pr.tag+'">'+pic+'<div class="bd"><h4><a href="#/p/'+pr.id+'">'+pr.name+'</a></h4><p class="clamp">'+line+'</p>'+
+  return '<article class="item" data-tag="'+pr.tag+'" data-id="'+pr.id+'">'+pic+slot('card',pr)+'<div class="bd"><h4><a href="#/p/'+pr.id+'">'+pr.name+'</a></h4><p class="clamp">'+line+'</p>'+
     '<div class="ft"><a href="'+wa(m)+'" target="_blank" rel="noopener">'+WAI+'Ask price</a>'+(pr.price?'<b class="price">'+inr(pr.price)+'</b>':'<span>In showroom</span>')+'</div></div></article>'}
 function prodBlocks(c,prods){
   var K=function(x){return (x.brand||'')+(x.ftype?'|'+x.ftype:'')};var order=[];prods.forEach(function(x){var b=K(x);if(order.indexOf(b)<0)order.push(b)});
@@ -305,7 +327,7 @@ function category(id,q){
     '<div class="pic">'+img(c.hero||c.img,true)+'</div></div></div></section>'+
   (c.subs?'<section class="subsec"><div class="wrap"><h2 class="h3">Shop by type</h2><div class="subcats">'+c.subs.map(function(t){return '<a href="#/c/'+c.id+'?f='+t[0]+'" data-sub="'+t[0]+'">'+img(t[1],false,t[2])+'<span>'+t[2]+' '+ic('arrowR')+'</span></a>'}).join('')+'</div></div></section>':'')+
   '<div class="filter"><div class="wrap"><span class="lbl">'+(c.items||c.subs?'Show:':'Brand:')+'</span>'+
-    c.chips.map(function(ch){return '<button class="chip" type="button" data-f="'+ch[0]+'" aria-pressed="'+(ch[0]===f)+'">'+ch[1]+'</button>'}).join('')+'</div></div>'+
+    c.chips.map(function(ch){return '<button class="chip" type="button" data-f="'+ch[0]+'" aria-pressed="'+(ch[0]===f)+'">'+ch[1]+'</button>'}).join('')+'</div></div>'+slot('catbar',c)+
   '<section class="sec" style="padding-top:44px"><div class="wrap">'+
     Object.keys(TABSETS).filter(function(g){return prods.some(function(x){return x.tag!==g&&TABSETS[g].some(function(t){return t[0]===x.tag})})}).map(function(g){return '<div class="ttabs" role="tablist" data-g="'+g+'" hidden>'+TABSETS[g].map(function(t){return '<button type="button" role="tab" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'}).join('')+
     prodBlocks(c,prods)+
@@ -327,27 +349,30 @@ function product(id){
   var m=askMsg(pr);
   var more=PRODUCTS.filter(function(x){return x.cat===pr.cat&&x.id!==pr.id&&x.tag===pr.tag}).slice(0,4);
   if(more.length<4)more=more.concat(PRODUCTS.filter(function(x){return x.cat===pr.cat&&x.id!==pr.id&&x.tag!==pr.tag}).slice(0,4-more.length));
-  var pic=pr.img?'<div class="pic'+(pr.cat==='fans'?' prodpic':'')+'">'+img(pr.img,true,pr.name)+'</div>':'<div class="pic word">'+pr.name+'</div>';
+  var pic=pr.img?'<div class="pic'+(pr.cat==='fans'?' prodpic':'')+'">'+img(pr.img,true,pr.name)+slot('ppic',pr)+'</div>':'<div class="pic word">'+pr.name+'</div>';
   return '<section class="phead"><div class="wrap"><a class="back" href="#/c/'+c.id+(SUBOF[pr.tag]?'?f='+pr.tag:chip?'?f='+chip[0]:'')+'">'+ic('arrowL')+'Back to '+clab+'</a>'+
     '<div class="grid pgrid">'+pic+'<div><p class="eyebrow">'+c.name+(chip?' · '+chip[1]:'')+'</p><h1 class="h1 ptitle">'+pr.name+'</h1><p class="lead">'+pr.intro+'</p>'+
     (pr.price?'<div class="pricebox"><b>'+inr(pr.price)+'</b><span>Price on our Google listing. Ask on WhatsApp for today\'s price and the colours in stock.</span></div>':'<div class="pricebox"><b>On display</b><span>See it switched on at the showroom, or ask on WhatsApp for designs and prices.</span></div>')+
-    '<div class="btns"><a class="btn amber" href="'+wa(m)+'" target="_blank" rel="noopener">'+WAI+'Ask on WhatsApp</a><a class="btn dark" href="tel:+919137176461">'+ic('phone')+'Call</a><a class="btn ghost" href="#/about?s=visit">'+ic('pin')+'Visit</a></div>'+
+    '<div class="btns"><a class="btn amber" href="'+wa(m)+'" target="_blank" rel="noopener">'+WAI+'Ask on WhatsApp</a><a class="btn dark" href="tel:+919137176461">'+ic('phone')+'Call</a><a class="btn ghost" href="#/about?s=visit">'+ic('pin')+'Visit</a>'+slot('pbtns',pr)+'</div>'+
     '</div></div></div></section>'+
   '<section class="sec" style="padding-top:44px"><div class="wrap">'+
     (pr.specs?'<h2 class="h3">Product details</h2><dl class="specs">'+pr.specs.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>':'')+
     (pr.suits?'<p class="suits">'+pr.suits+'</p>':'')+
     (more.length?'<h2 class="h3" style="margin-top:48px">More '+clab+'</h2><div class="grid4">'+more.map(prodCard).join('')+'</div>':'')+
+    slot('pafter',pr)+
     ctaBlock('Want to see it before you buy?','Visit the showroom in APMC Market, Vashi, any day from 10 am to 10 pm, or send us a message.')+
   '</div></section>';
 }
 
 var CATPDF={"sturlitelux": "sturlite-fans-2026.pdf", "fanstudiolux": "fan-studio-classic-colonial.pdf", "windmilllux": "windmill-fans-2027.pdf", "wadbrosfans": "exhaust-fans-catalogue.pdf", "meridiolux": "meridio-designer-fans-2026.pdf", "oltaolux": "oltao-fans-2026.pdf", "symphonytower": "symphony-tower-fans.pdf", "aeralux": "aera-designer-fans.pdf", "amjlux": "amj-designer-fans-2025.pdf", "fanzartlux": "fanzart-designer-fans.pdf", "anemoslux": "anemos-fans.pdf", "hybeclux": "hybec-air-fans-2026.pdf", "kanzlux": "kanz-fans.pdf", "luftlux": "luft-fans.pdf", "magnificlux": "magnific-hugger-fans.pdf", "acofans": "aco-fans-catalogue.pdf", "uvwires": "ultravolt-wires-cables-handbook.pdf", "racoldgeysers": "racold-water-heaters.pdf", "havellsgeysers": "havells-water-heaters-2025.pdf", "cromptongeysers": "crompton-water-heaters.pdf", "venusgeysers": "venus-water-heaters.pdf", "vguardgeysers": "vguard-water-heaters.pdf", "aosmithgeysers": "ao-smith-water-heaters.pdf", "polycabwires": "polycab-house-wires-2025.pdf", "indoasianswitches": "indoasian-switches-2026.pdf", "polycabmcb": "polycab-mcb-switchgear-2026.pdf", "indoasianmcb": "indoasian-mcb-switchgear-2026.pdf", "lkswitches": "lauritz-knudsen-switches-2026.pdf", "lkmcb": "lauritz-knudsen-mcb-mccb-2026.pdf", "vihanswitches": "vihan-fullon-switches-2026.pdf", "leonswitches": "leon-switches-2026.pdf", "polycabswitches": "polycab-switches-2026.pdf", "schneiderswitches": "schneider-switches-2026.pdf", "schneidermcb": "schneider-mcb-2026.pdf", "havellsswitches": "havells-crabtree-switches-2026.pdf", "gmswitches": "gm-fourfive-switches-2026.pdf", "wonderswitches": "wonder-oaxa-switches-2026.pdf", "legrandmcb": "legrand-mcb-2026.pdf", "anchormcb": "anchor-mcb-2026.pdf", "belezzaswitches": "belezza-switches-2026.pdf", "kolorsswitches": "kolors-krest-switches-2026.pdf", "alemacswitches": "alemac-a-plus-switches-2026.pdf", "norisysswitches": "norisys-cube-square-switches-2026.pdf", "legrandswitches": "legrand-switches-2026.pdf", "romaswitches": "roma-switches-2026.pdf", "anchorswitches": "anchor-switches-2026.pdf", "goldmedalswitches": "goldmedal-wiring-devices-2026.pdf", "cromptonlights": "crompton-lighting-catalogue-2026-27.pdf", "jaquar": "jaquar-lighting-catalogue.pdf", "nortek": "nortek-lighting-catalogue-2026-27.pdf", "orient": "orient-fans-catalogue-2026.pdf", "havellslights": "havells-lighting-catalogue.pdf", "havells": "havells-fans-catalogue-2026.pdf", "polycablights": "polycab-lights-catalogue-2026.pdf", "wipro": "wipro-lighting-catalogue.pdf", "atomberg": "atomberg-fans-catalogue.pdf", "polycab": "polycab-fans-catalogue.pdf", "crompton": "crompton-bldc-fans.pdf", "kuhl": "kuhl-designer-fans-2026.pdf", "panasonic": "panasonic-led-lighting-2026.pdf", "philips": "philips-lighting-2024-25.pdf"};
+/* catalogue page images live in catstrips/<folder>/; these catalogues use a folder name different from their id */
+var STRIPDIR={aeralux:'aera',amjlux:'amj',anemoslux:'anemos',fanzartlux:'fanzart',hybeclux:'hybec',kanzlux:'kanz',luftlux:'luft',magnificlux:'magnific',meridiolux:'meridio',oltaolux:'oltao',fanstudiolux:'fanstudio',windmilllux:'windmill',wadbrosfans:'exhaustcat'};
 function catbook(id){
   var b=CATBOOKS[id]; if(!b)return notFound();
   var m='Hi, I was looking at the '+b.name+' catalogue on your website. Can you share prices for these models?';
   var pages='';
   b.chunks.forEach(function(c,i){var f=('0'+(i+1)).slice(-2);
-    pages+='<figure class="cpage"><img src="catstrips/'+id+'/'+f+'.webp" width="'+c[0]+'" height="'+c[1]+'" alt="'+b.name+' catalogue pages '+c[2]+' to '+c[3]+'"'+(i>0?' loading="lazy"':'')+' decoding="async"><figcaption>Pages '+c[2]+(c[3]>c[2]?'–'+c[3]:'')+' of '+b.n+'</figcaption></figure>'});
+    pages+='<figure class="cpage"><img src="catstrips/'+(STRIPDIR[id]||id)+'/'+f+'.webp" width="'+c[0]+'" height="'+c[1]+'" alt="'+b.name+' catalogue pages '+c[2]+' to '+c[3]+'"'+(i>0?' loading="lazy"':'')+' decoding="async"><figcaption>Pages '+c[2]+(c[3]>c[2]?'–'+c[3]:'')+' of '+b.n+'</figcaption></figure>'});
   return '<section class="phead cathead"><div class="wrap"><a class="back" href="#/c/'+(b.cat||'fans')+'">'+ic('arrowL')+(b.back||'Back to fans')+'</a>'+
     '<p class="eyebrow">Catalogue</p><h1 class="h1 ptitle">'+b.title+'</h1>'+
     '<p class="lead">'+b.n+' pages. Scroll to browse. Most of these models are on display at the showroom, so ask us for the price or come and see them switched on.</p>'+
@@ -457,6 +482,18 @@ function article(id){
 }
 function notFound(){return '<section class="sec"><div class="wrap"><h1 class="h1">Page not found.</h1><p class="lead"><a href="#/">Go to the home page</a></p></div></section>'}
 
+/* ---------- module: search ---------- */
+/* (search code goes directly under this line) */
+
+/* ---------- module: enquiry list ---------- */
+/* (enquiry list code goes directly under this line) */
+
+/* ---------- module: nav ---------- */
+/* (navigation code goes directly under this line) */
+
+/* ---------- module: motion ---------- */
+/* (motion code goes directly under this line) */
+
 /* ---------- router ---------- */
 var app=document.getElementById('app');
 function slug(v){return String(v).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
@@ -497,16 +534,21 @@ function view(r){
   else if(p[0]==='journal'){html=journal();title='Journal'+T;nav='journal'}
   else{html=notFound();title='Not found'+T}
   return [html,title,nav]}
+function paint(html,quiet){app.innerHTML='<div'+(quiet?'':' class="fade"')+'>'+html+'</div>';if(location.protocol!=='file:')relink(app)}
+function live(){var o=openNow();document.querySelectorAll('.open').forEach(function(el){el.className='open '+o[1];el.innerHTML='<i></i>'+o[0]})}
 function render(){
   var r0=parse();if(r0.p[0]==='p'&&GONE[r0.p[1]]){var to='/c/decorative?f='+GONE[r0.p[1]];if(location.hash)location.replace('#'+to);else location.replace(toPath('#'+to));return}
   var r=parse(),v=view(r),html=v[0],title=v[1],nav=v[2];
-  app.innerHTML='<div class="fade">'+html+'</div>';
-  if(location.protocol!=='file:')relink(app);
-  if(!(render.n++===0&&!location.hash&&document.querySelector('link[rel=canonical]')))document.title=title;
+  /* a page that arrived ready-made from the server is kept as it is: no second render, no flash */
+  var pre=render.n++===0&&!location.hash&&!!app.firstElementChild&&!!document.querySelector('link[rel=canonical]');
+  CUR=r;
+  if(pre){PRUNED=r.p[0]==='c'&&!!r.q.f&&r.q.f!=='all';live()}
+  else{PRUNED=false;paint(html);document.title=title}
   document.querySelectorAll('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   closeMenu();
-  if(r.q.s){var el=document.getElementById(r.q.s);if(el){setTimeout(function(){el.scrollIntoView()},40)}else scrollTo(0,0)}else scrollTo(0,0);
+  if(r.q.s){var el=document.getElementById(r.q.s);if(el){setTimeout(function(){el.scrollIntoView()},40)}else if(!pre)scrollTo(0,0)}else if(!pre)scrollTo(0,0);
   wire(r.q);
+  runHooks(r);
 }
 function wire(q){
   document.querySelectorAll('.cpage').forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('big')})});
@@ -517,8 +559,13 @@ function wire(q){
     document.querySelectorAll('.filt').forEach(function(g){var n=0;
       g.querySelectorAll('.item').forEach(function(it){var on=f==='all'||it.getAttribute('data-tag')===f;it.hidden=!on;if(on)n++});
       var b=g.closest('.blk');if(b){b.hidden=!n;var ct=b.querySelector('.cnt');if(ct)ct.textContent=n+(n===1?' product':' products')}})}
-  chips.forEach(function(c){c.onclick=function(){apply(c.getAttribute('data-f'))}});
-  tabs.forEach(function(tb){tb.querySelectorAll('button').forEach(function(t){t.onclick=function(){apply(t.getAttribute('data-t'))}})});
+  function pick(f){var id=CUR&&CUR.p[0]==='c'?CUR.p[1]:null;
+    if(id&&location.protocol!=='file:'){var t=toPath('#/c/'+id+(f==='all'?'':'?f='+encodeURIComponent(f)));if(t){try{history.replaceState(null,'','/'+t)}catch(e){}}}
+    if(id){CUR={p:['c',id],q:{f:f}}}
+    if(id&&PRUNED){PRUNED=false;var y=window.pageYOffset;paint(category(id,{f:f}),true);wire({f:f});runHooks(CUR);scrollTo(0,y)}
+    else apply(f)}
+  chips.forEach(function(c){c.onclick=function(){pick(c.getAttribute('data-f'))}});
+  tabs.forEach(function(tb){tb.querySelectorAll('button').forEach(function(t){t.onclick=function(){pick(t.getAttribute('data-t'))}})});
   if(chips.length)apply(q.f||'all');
   var ef=document.getElementById('eForm');
   if(ef)ef.onsubmit=function(e){e.preventDefault();
@@ -571,7 +618,8 @@ window.__DLH={
   else if(p[0]==='quote'){desc='Share your list or photos and get a brand-wise quotation from Deep Light House in Vashi, Navi Mumbai.';crumbs.push(['Get a quote','quote/'])}
   relink(d);
   var faqs=p[0]==='faq'&&typeof FAQ!=='undefined'?FAQ:null;
-  return {path:toPath('#'+h),title:title,desc:desc.length>158?desc.slice(0,155).replace(/\s+\S*$/,'')+'...':desc,html:'<div class="fade">'+d.innerHTML+'</div>',crumbs:crumbs,img:p[0]==='p'&&prod(p[1])&&prod(p[1]).img?'img/'+prod(p[1]).img+'.jpg':null,faq:faqs,noindex:p[0]==='enquiry'||p[0]==='quote'}}
+  return {path:toPath('#'+h),title:title,desc:desc.length>158?desc.slice(0,155).replace(/\s+\S*$/,'')+'...':desc,html:'<div>'+d.innerHTML+'</div>',crumbs:crumbs,img:p[0]==='p'&&prod(p[1])&&prod(p[1]).img?'img/'+prod(p[1]).img+'.jpg':null,faq:faqs,noindex:p[0]==='enquiry'||p[0]==='quote'}}
 };
+BOOT.forEach(function(f){try{f()}catch(e){console.error(e)}});
 render();
 })();

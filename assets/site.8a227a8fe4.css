@@ -250,6 +250,7 @@ svg.f{fill:currentColor;stroke:none}
 .visit{display:grid;gap:28px}
 @media(min-width:900px){.visit{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:center}}
 .visit .pic{border-radius:var(--r-lg);overflow:hidden}
+.visit .pic img{width:100%;height:auto}
 .facts{display:grid;gap:16px;margin:22px 0 26px}
 .facts div{display:flex;gap:14px}
 .facts .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#fffbeb;color:#d97706;flex:none}
@@ -367,3 +368,26 @@ svg.f{fill:currentColor;stroke:none}
 .wall .d{background:#f6f3ee}.wall .d img{object-fit:contain}
 
 .faqlist{margin-top:28px;border-top:1px solid #e5e7eb;max-width:820px}.faq{border-bottom:1px solid #e5e7eb}.faq summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:600;font-size:17px;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";position:absolute;right:6px;top:14px;font-size:24px;color:var(--amber-d)}.faq[open] summary:after{content:"\2212"}.faq p{padding:0 0 18px;color:var(--text);max-width:44em}
+
+/* header tools: search and enquiry list buttons */
+.hdr-tools{display:flex;align-items:center;gap:2px;margin-left:auto}
+.hdr-tools~.hdr-m{margin-left:0}
+.hdr-tools~.hdr-cta{margin-left:8px}
+.hbtn{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:999px;background:none;border:0;color:#fff;cursor:pointer;text-decoration:none;padding:0}
+.hbtn:hover{background:rgba(255,255,255,.1)}
+.hbtn svg{width:22px;height:22px}
+.badge{position:absolute;top:1px;right:-1px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--amber);color:var(--navy);font:700 11px/17px var(--body);text-align:center}
+.badge[hidden]{display:none}
+@media(max-width:479px){.hdr-m .round{display:none}.hdr .wrap{gap:8px}}
+
+/* === module: search === */
+
+/* === module: enquiry list === */
+
+/* === module: nav === */
+
+/* === module: motion === */
+
+/* header search and list buttons stay hidden until their features are live */
+.hdr-tools{display:none!important}
+@media(max-width:479px){.hdr-m .round{display:inline-grid}}
