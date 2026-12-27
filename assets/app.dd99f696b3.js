@@ -677,6 +677,7 @@ function category(id,q){
     (prods.some(function(x){return x.price})?'<p class="pnote">Prices are the ones on our Google listing. Ask on WhatsApp for today\'s price and the colours in stock.</p>':'')+
     '<h2 class="h3" style="margin-top:52px">Good to know before you buy</h2>'+
     '<div class="tips">'+c.tips.map(function(t){return '<div class="tip"><b>'+t[0]+'</b><span>'+t[1]+'</span>'+(t[2]?'<br><a href="'+t[2]+'">Read the guide</a>':'')+'</div>'}).join('')+'</div>'+
+    catGuides(c)+catFaq(c)+
     ctaBlock('Need exact pricing for '+(c.lc||lcw(c.name))+'?','Share your requirement list or photos. We reply with a brand-wise quotation.','Hi, I\'d like to ask about '+(c.lc||lcw(c.name))+'.')+
   '</div></section>';
 }
@@ -701,6 +702,7 @@ function product(id){
   '<section class="sec" style="padding-top:44px"><div class="wrap">'+
     (pr.specs&&pr.specs.length?'<h2 class="h3">Product details</h2><dl class="specs">'+pr.specs.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>':'')+
     (pr.suits?'<p class="suits">'+pr.suits+'</p>':'')+
+    (pr.brand&&pr.cat!=='architectural'&&brandNamed(pr.brand)?'<p class="pbrand"><a href="'+brandNamed(pr.brand).href+'">More from '+pr.brand+' '+ic('arrowR')+'</a></p>':'')+
     (pr.shot?'<figure class="pshot"><img src="'+pr.shot[0]+'" width="'+pr.shot[1]+'" height="'+pr.shot[2]+'" alt="'+pr.shot[3]+'" loading="lazy" decoding="async"><figcaption>'+pr.shot[4]+'</figcaption></figure>':'')+
     (more.length?'<h2 class="h3" style="margin-top:48px">More '+clab+'</h2><div class="grid4">'+more.map(prodCard).join('')+'</div>':'')+
     slot('pafter',pr)+'<div id="seen" class="seen"></div>'+
@@ -757,7 +759,7 @@ BOOT.push(function(){document.addEventListener('click',function(e){
 var FAQ=[["Where is Deep Light House?", "Shop No. 6, Mathadi Bhavan, MAFCO Road, APMC Market, Sector 19, Vashi, Navi Mumbai 400703, opposite Dana Bhandar."], ["When are you open?", "Every day, 10 AM to 10 PM, Sundays included."], ["What do you sell?", "Decorative lights and chandeliers, COB lights, magnetic track lights, profile and LED strip lights, LED panels, office, outdoor and solar lights, BLDC and regular ceiling fans, modular switches, geysers, wires and MCBs, and home appliances such as smart door locks, water purifiers, mixer grinders and air purifiers."], ["Which brands do you stock?", "Lights from Philips, Wipro, Havells, Panasonic, Polycab, Crompton, Orient and more; fans from Atomberg, Crompton, Havells, Orient and Polycab; switches from Legrand, GM, Anchor and others; geysers from Racold, A. O. Smith, Havells, Crompton, V-Guard and Venus."], ["Can I see lights switched on before I buy?", "Yes. Our displays are live, so you can compare colours, brightness and designs in person."], ["Are your prices higher than online?", "Often not. We check online prices with you at the counter."], ["Do you deliver?", "Yes, same-day delivery across Navi Mumbai."], ["What if a product stops working?", "We help you with the brand's warranty replacement, so you don't have to chase the company yourself."], ["Is a BLDC fan worth it?", "A BLDC fan uses about 28 to 35W against about 70 to 75W for a regular fan, runs quieter and works well on an inverter."], ["Which light colour suits which room?", "Warm white (around 3000K) for bedrooms, living and dining rooms. Natural white (around 4000K) for kitchens, study tables and bathrooms. Cool white (around 6500K) for offices, shops and work areas."], ["Can I send a photo of my room on WhatsApp?", "Yes. Send a photo or your false ceiling plan and we'll share options and prices."], ["What is the difference between COB and SMD lights?", "COB lights give a focused beam with less glare, good for highlighting areas. SMD lights spread light wider, good for overall room lighting."], ["What is a magnetic track light?", "A slim track fitted in or on the ceiling, where lights clip on with magnets. You can move, add or swap spots, linear lights and pendants anytime without rewiring."], ["What is a profile light?", "An LED strip inside an aluminium channel with a diffuser cover. It gives a clean, continuous line of light for ceilings, walls and furniture."], ["Indoor or outdoor LED strip, what's the difference?", "Outdoor strips have a waterproof coating (IP65 or higher). Use them for balconies, bathrooms and outside walls."], ["What does CRI mean on a light?", "It shows how true colours look under the light. CRI 90 or above makes skin, food and fabrics look natural."], ["What does beam angle mean?", "Narrow beams (15 to 24°) highlight one spot, like a painting. Wide beams (36 to 60°) light a whole area."], ["Do you have chandeliers for low ceilings?", "Yes. Flush-mount and close-to-ceiling designs suit ceilings under 9 ft."], ["Which lights suit a false ceiling?", "COB downlights, cove LED strips, profile lights and magnetic track lights all fit neatly into a false ceiling."], ["What is a cove light?", "An LED strip hidden in the false ceiling's edge, giving a soft glow upward. Good for mood lighting in bedrooms and living rooms."], ["Can I dim LED lights?", "Yes, if both the light and its driver are dimmable. Ask us for dimmable models and the matching dimmer switch."], ["What are smart lights?", "Lights you control by remote or phone app, changing brightness and colour. Many also work with Alexa or Google Home."], ["What is a wall washer light?", "A light that spreads an even wash across a wall, good for textured walls, stone cladding and building fronts."], ["Which lights suit a balcony?", "Waterproof wall lights, outdoor LED strips or small spike lights for plants."], ["What are solar lights good for?", "Gates, gardens, terraces and compounds where wiring is hard. They charge in the day and light up on their own at night."], ["What is the difference between a BLDC fan and a regular fan?", "A BLDC fan has a more efficient motor, uses less than half the power, runs quietly and usually comes with a remote."], ["Will a BLDC fan run on an inverter?", "Yes. It draws less power, so it runs longer on an inverter backup."], ["What fan suits a low ceiling?", "A hugger or ceiling-hugging fan, which sits close to the ceiling with no long down rod."], ["Do fans come with a warranty?", "Yes. Most brands give 2 to 5 years, depending on the model."], ["What is a modular switch?", "A switch system where switches, sockets and regulators fit into one plate. You can choose finishes, colours and add USB charging points."], ["What is the difference between an MCB and an RCCB?", "An MCB trips when there's overload or short circuit. An RCCB trips when there's current leakage, which protects people from electric shock."], ["Which wire size do I need for a geyser or AC?", "Usually 2.5 sq mm for geysers and 4 sq mm for ACs. Your electrician can confirm based on the load."], ["Instant or storage geyser?", "Instant geysers suit kitchens and quick hand washing. Storage geysers suit bathrooms for bathing."], ["Do you have parking?", "Yes, parking is available near the shop."], ["Which areas do you serve?", "Customers across Navi Mumbai, including Vashi, Kopar Khairane, Sanpada, Ghansoli, Nerul, Airoli and Kharghar."], ["Can I see catalogues online?", "Yes. Our website has brand catalogues, and you can ask for a price on WhatsApp."], ["What is a 3-in-1 light?", "One light that switches between warm, natural and cool white."], ["Which lights work behind a TV?", "A warm cove or profile strip gives a soft glow without glare on the screen."], ["Which light is good for a mirror?", "Natural white with CRI 90 or above, placed to light your face from the front."], ["Which lights suit a bathroom?", "Use moisture-resistant lights, IP44 or higher near the shower and basin."], ["How much LED strip do I need?", "Measure the full edge you want lit. A 10 by 12 ft room needs about 13.5 metres all around."], ["Does an LED strip need a driver?", "Most 12V and 24V strips do. Choose one rated about 20% above the strip's total wattage."], ["Which lights suit a staircase?", "Small step lights or a strip under each step, with a sensor if you like."], ["Do solar lights work in the monsoon?", "Yes, but backup is shorter on cloudy days, so pick a bigger battery and panel."], ["Which exhaust fan size do I need?", "Usually 150 mm for bathrooms and 200 to 250 mm for kitchens."], ["Which socket is needed for an AC or geyser?", "A 16A socket for geysers and most small ACs. Bigger ACs may need 20A or 25A."], ["Can I fit another brand's switch in my plate?", "Usually not. Switches fit plates of the same brand and series."], ["What does the star rating on a geyser mean?", "More stars mean less heat lost, so lower power bills."], ["Which geyser suits a high-rise flat?", "One rated for high water pressure, often 8 bar. Check your building's pressure."]];
 function faq(){
   return '<section class="sec"><div class="wrap"><a class="back" href="#/">'+ic('arrowL')+'Back to home</a><p class="eyebrow">Help</p><h1 class="h2">Frequently asked questions.</h1><p class="lead">Quick answers about the showroom, products and buying. Still unsure? Ask us on WhatsApp.</p>'+
-  '<div class="faqlist">'+FAQ.map(function(x){return '<details class="faq"><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join('')+'</div>'+
+  faqGroups()+
   '<div class="btns" style="margin-top:28px"><a class="btn dark" href="'+wa('Hi, I have a question.')+'" target="_blank" rel="noopener">'+WAI+'Ask on WhatsApp</a><a class="btn ghost" href="#/enquiry">Send an enquiry '+ic('chev')+'</a></div></div></section>';
 }
 function enquiry(){
@@ -813,7 +815,7 @@ function about(){
     '<div><b>4.9</b><span>Rating on Google</span></div><div><b>200+</b><span>Google reviews</span></div>'+
     '<div><b>2012</b><span>Serving since</span></div><div><b>7 days</b><span>Open 10 am to 10 pm</span></div>'+
   '</div><p class="small">LED lighting from Philips, Panasonic, Wipro, Polycab and Havells. Fans and switches from Atomberg, Havells, Crompton, Orient, Polycab, Kuhl, Legrand, Anchor, Roma and GM.</p></div></div></section>'+
-  '<section class="white trust-band"><div class="wrap">'+trust()+'</div></section>'+
+  '<section class="white trust-band"><div class="wrap">'+trust()+'</div></section>'+factsBlock()+
   '<section class="sec"><div class="wrap"><div class="head"><p class="eyebrow">Inside our showroom</p><h2 class="h2">Come and see every light, <span class="soft">up close.</span></h2></div>'+
     '<div class="shots"><figure>'+img('globe')+'</figure><figure>'+img('strip-reel')+'</figure><figure>'+img('loop')+'</figure><figure>'+img('switches-shop')+'</figure></div></div></section>'+
   '<section class="sec" style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow">The showroom</p><h2 class="h2">'+(['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen'][CATS.length]||CATS.length)+' collections. <span class="soft">Hundreds of choices.</span></h2></div>'+
@@ -1578,7 +1580,7 @@ function homeBrandList(){
 }
 function homeBrands(){
   var bs=homeBrandList();
-  function li(b,copy){return '<li'+(copy?' aria-hidden="true"':'')+'><img src="img/brands/'+LOGOS[b]+'.webp" width="112" height="44" alt="'+(copy?'':b)+'" loading="lazy" decoding="async"></li>'}
+  function li(b,copy){var im='<img src="img/brands/'+LOGOS[b]+'.webp" width="112" height="44" alt="'+(copy?'':b)+'" loading="lazy" decoding="async">',bo=brandNamed(b);return '<li'+(copy?' aria-hidden="true"':'')+'>'+(bo?'<a href="'+bo.href+'"'+' aria-label="'+b+' products and catalogues"'+(copy?' tabindex="-1"':'')+'>'+im+'</a>':im)+'</li>'}
   return '<section class="hbrands"><div class="wrap"><h2>Brands on display</h2></div>'+
     '<div class="bmarq" tabindex="0" role="region" aria-label="Brands on display">'+
       '<ul class="btrack" style="--n:'+bs.length+'">'+bs.map(function(b){return li(b)}).join('')+bs.map(function(b){return li(b,true)}).join('')+'</ul>'+
@@ -1587,7 +1589,6 @@ function homeBrands(){
 function homeReviews(){
   return '<section class="sec hrev"><div class="wrap"><div class="head row"><div><p class="eyebrow">Google reviews</p><h2 class="h2">What our customers say.</h2></div>'+
     '<div class="score"><b>4.9</b><div><div class="st">'+STARS+'</div><span>Over 200 reviews on Google</span></div></div></div>'+
-    '<p class="rev-more"><a href="https://maps.app.goo.gl/42VhW3FLm5S5XVSr8" target="_blank" rel="noopener">Read all reviews on Google '+ic('arrowUR')+'</a></p>'+
     '<div class="revs hrevs">'+REVIEWS.map(function(r){return '<figure class="rev" style="margin:0"><div class="st">'+STARS+'</div><p>“'+r[0]+'”</p><span>'+r[1]+'</span></figure>'}).join('')+'</div>'+
     '<p class="hrevmore"><a class="more" href="'+MO_MAP+'" target="_blank" rel="noopener">Read all reviews on Google '+ic('arrowUR')+'</a></p>'+
   '</div></section>';
@@ -1714,6 +1715,7 @@ function toPath(h){var m=h.replace(/^#/,''),q='',i=m.indexOf('?');if(i>=0){q=m.s
   if(p[0]==='p'){return prod(p[1])&&!p[2]?'p/'+p[1]+'/'+rest:null}
   if(p[0]==='cat'){if(!p[1])return 'cat/'+rest;return CATBOOKS[p[1]]?'cat/'+p[1]+'/'+rest:null}
   if(p[0]==='journal'){return !p[1]?'journal/'+rest:(post(p[1])?'journal/'+p[1]+'/'+rest:null)}
+  if(p[0]==='brand'){return !p[1]?'brand/'+rest:(brandOf(p[1])&&!p[2]?'brand/'+p[1]+'/'+rest:null)}
   if(['faq','about','enquiry','quote','list','privacy'].indexOf(p[0])>=0&&!p[1])return p[0]+'/'+rest;
   return null}
 function relink(root){root.querySelectorAll('a[href^="#/"]').forEach(function(a){var t=toPath(a.getAttribute('href'));if(t)a.setAttribute('href',t)})}
@@ -1738,6 +1740,8 @@ function view(r){
   else if(p[0]==='journal'&&p[1]){var po=post(p[1]);html=article(p[1]);title=(po?po.title:'Not found')+T;nav='journal'}
   else if(p[0]==='journal'){html=journal();title='Lighting Guides and Showroom News'+T;nav='journal'}
   else if(p[0]==='privacy'&&!p[1]){html=privacy();title='Privacy'+T}
+  else if(p[0]==='brand'&&!p[1]){html=brandsPage();title='Brands at the showroom'+T;nav='brand'}
+  else if(p[0]==='brand'&&brandOf(p[1])&&!p[2]){html=brandPage(p[1]);title=brandOf(p[1]).name+T;nav='brand'}
   else{html=notFound();title='Page not found'+T}
   return [html,title,nav]}
 function paint(html,quiet){app.innerHTML='<div'+(quiet?'':' class="fade"')+'>'+html+'</div>';if(location.protocol!=='file:')relink(app)}
@@ -1813,7 +1817,7 @@ window.__DLH={
  routes:function(){var R=['/','/faq','/journal','/about','/enquiry','/quote','/list','/cat','/privacy','/404'];
   CATS.forEach(function(c){R.push('/c/'+c.id);tagsOf(c).forEach(function(t){R.push('/c/'+c.id+'?f='+encodeURIComponent(t[0]))})});
   POSTS.forEach(function(p){R.push('/journal/'+p.id)});Object.keys(CATBOOKS).forEach(function(k){R.push('/cat/'+k)});
-  PRODUCTS.forEach(function(p){R.push('/p/'+p.id)});return R},
+  PRODUCTS.forEach(function(p){R.push('/p/'+p.id)});R.push('/brand');brandsAll().forEach(function(b){if(b.page)R.push('/brand/'+b.slug)});return R},
  route:function(h){var r=parseH(h),v=view(r),p=r.p,d=document.createElement('div'),desc='',title=v[1],crumbs=[['Home','./']],strip=function(x){return String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()};
   d.innerHTML=v[0];
   if(p[0]==='c'&&cat(p[1])){var c=cat(p[1]);crumbs.push([c.name,'c/'+c.id+'/']);desc=strip(c.desc);
@@ -1837,9 +1841,11 @@ window.__DLH={
   else if(p[0]==='enquiry'){desc='Send Deep Light House your lighting or electrical requirement on WhatsApp and get a reply from the showroom in Vashi.';crumbs.push(['Enquiry','enquiry/'])}
   else if(p[0]==='quote'){desc='Share your list or photos and get a brand-wise quotation from Deep Light House in Vashi, Navi Mumbai.';crumbs.push(['Get a quote','quote/'])}
   else if(p[0]==='list'){desc='Collect products as you browse the Deep Light House website, then send the whole list to the showroom in Vashi on WhatsApp for prices and availability.';crumbs.push(['Your enquiry list','list/'])}
+  else if(p[0]==='brand'&&p[1]&&brandOf(p[1])){var bb=brandOf(p[1]);desc=bb.name+' '+joinAnd(bkinds(bb))+' at Deep Light House, APMC Market, Vashi, Navi Mumbai. '+(bb.n?'See '+(bb.n===1?'the model':bb.n+' models')+(bb.books.length?' and the '+bb.name+' catalogue'+(bb.books.length>1?'s':''):'')+', then ask for today\'s price.':'Browse the '+bb.name+' catalogue'+(bb.books.length>1?'s':'')+', then ask for prices on WhatsApp.');crumbs.push(['Brands','brand/'],[bb.name,'brand/'+bb.slug+'/'])}
+  else if(p[0]==='brand'){desc='Brands of LED lights, fans, switches, MCBs, geysers, wires and appliances at Deep Light House, APMC Market, Vashi. Open a brand to see its products and catalogues.';crumbs.push(['Brands','brand/'])}
   else if(p[0]==='privacy'){desc='How the Deep Light House website handles your information: no accounts, enquiries go to WhatsApp, and what visit counting it uses.';crumbs.push(['Privacy','privacy/'])}
   relink(d);
-  var faqs=p[0]==='faq'&&typeof FAQ!=='undefined'?FAQ:null;
+  var faqs=p[0]==='faq'&&typeof FAQ!=='undefined'?FAQ:(p[0]==='c'&&!r.q.f&&cat(p[1])&&CATFAQ[p[1]]?CATFAQ[p[1]]:null);
   return {path:toPath('#'+h),title:title,desc:desc.length>158?desc.slice(0,155).replace(/\s+\S*$/,'')+'...':desc,html:'<div>'+d.innerHTML+'</div>',crumbs:crumbs,img:p[0]==='p'&&prod(p[1])&&prod(p[1]).img?'img/'+prod(p[1]).img+'.jpg':null,faq:faqs,noindex:p[0]==='enquiry'||p[0]==='quote'||p[0]==='list'}}
 };
 /* ---------- module: seo ---------- */
@@ -1870,6 +1876,8 @@ var SEO=(function(){
   function title(r){var p=r.p,f=r.q&&r.q.f;
     if(!p.length)return SITE+' | Lighting showroom in Vashi, Navi Mumbai';
     if(p[0]==='c'&&cat(p[1])&&!p[2]){var c=cat(p[1]);return fit((f&&flabel(c,f))||c.name,[' in Vashi, Navi Mumbai | '+SITE,' in Vashi | '+SITE,' | '+SITE])}
+    if(p[0]==='brand'&&p[1]&&brandOf(p[1])){var bq=brandOf(p[1]);return fit(bq.name+' '+joinAnd(bkinds(bq)),[' in Vashi, Navi Mumbai | '+SITE,' in Vashi | '+SITE,' | '+SITE])}
+    if(p[0]==='brand'&&!p[1])return 'Brands at the showroom in Vashi | '+SITE;
     if(p[0]==='journal'&&p[1]&&post(p[1])&&post(p[1]).seoTitle)return post(p[1]).seoTitle;
     var base=p[0]==='p'&&prod(p[1])&&!p[2]?pname(prod(p[1])):p[0]==='cat'&&CATBOOKS[p[1]]?CATBOOKS[p[1]].title:p[0]==='journal'&&p[1]&&post(p[1])?post(p[1]).title:'';
     /* a long catalogue name written as "name: list of ranges" keeps the part before the colon */
@@ -1907,6 +1915,139 @@ var SEO=(function(){
 window.__DLH.route=(function(base){return function(h){return SEO.meta(h,base(h))}})(window.__DLH.route);
 /* old #/ addresses and repainted pages get the same title as the static page */
 HOOKS.push(function(r){var t=SEO.title(r);if(t&&document.title!==t)document.title=t});
+/* ---------- module: brands, answers ---------- */
+/* Brand pages gather what the site already shows for one brand: its products in every section and its catalogues.
+   Architectural lighting has no brand names anywhere, so nothing from that section can appear here. */
+var BRANDS=null;
+function bslug(n){return String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function brandsAll(){if(BRANDS)return BRANDS;var m={},order=[];
+  function get(n){if(!m[n]){m[n]={name:n,slug:bslug(n),cats:{},books:[],n:0};order.push(n)}return m[n]}
+  PRODUCTS.forEach(function(x){if(!x.brand||x.cat==='architectural')return;var b=get(x.brand);(b.cats[x.cat]=b.cats[x.cat]||[]).push(x);b.n++});
+  Object.keys(CATBOOKS).forEach(function(k){var bk=CATBOOKS[k];if(bk.cat==='architectural')return;get(bk.name).books.push(k)});
+  BRANDS=order.map(function(n){return m[n]}).sort(function(a,b){return a.name.toLowerCase()<b.name.toLowerCase()?-1:1});
+  /* a brand gets its own page only when that page would show something no other page shows: a brand that sits in one
+     section with its own filter opens that filter, and a brand with one catalogue and no products opens the catalogue */
+  BRANDS.forEach(function(b){var cs=Object.keys(b.cats);b.href=null;
+    if(!cs.length&&b.books.length===1)b.href='#/cat/'+b.books[0];
+    else if(cs.length===1){var c=cat(cs[0]);if(!(c.items||c.subs)&&c.id!=='fans'&&c.chips.some(function(x){return x[0]===b.name})&&b.books.every(function(k){return CATBOOKS[k].cat===cs[0]}))b.href='#/c/'+cs[0]+'?f='+encodeURIComponent(b.name)}
+    b.page=!b.href;if(b.page)b.href='#/brand/'+b.slug});
+  return BRANDS}
+function brandOf(slug){return brandsAll().filter(function(b){return b.page&&b.slug===slug})[0]}
+function brandNamed(n){return brandsAll().filter(function(b){return b.name===n})[0]}
+function blabel(cid){return cid==='led'?'LED lights':cid==='mcb'?'MCBs':cid==='decorative'?'decorative lights':(cat(cid).lc||cat(cid).name.toLowerCase())}
+function bkinds(b){var ks=Object.keys(b.cats).map(blabel);b.books.forEach(function(k){var c=CATBOOKS[k].cat;if(c&&cat(c)){var l=blabel(c);if(ks.indexOf(l)<0)ks.push(l)}});return ks.length?ks:['products']}
+function joinAnd(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function bookCard(k,lg){var bk=CATBOOKS[k];return '<article class="item"><a class="word'+(lg?' logo':'')+'" href="#/cat/'+k+'">'+(lg?'<img src="img/brands/'+lg+'.webp" alt="'+bk.name+' catalogue" loading="lazy" decoding="async">':bk.name)+'</a><div class="bd"><h4><a href="#/cat/'+k+'">'+bk.name+'</a></h4><p class="clamp">'+bk.title+'</p><div class="ft"><a href="#/cat/'+k+'" aria-label="View the '+bk.name+' catalogue: '+bk.title+'">'+ic('doc')+'View catalogue</a><span>'+bk.n+' pages</span></div></div></article>'}
+function brandCard(b){var lg=LOGOS[b.name],k=joinAnd(bkinds(b));
+  return '<article class="item"><a class="word'+(lg?' logo':'')+'" href="'+b.href+'">'+(lg?'<img src="img/brands/'+lg+'.webp" alt="'+b.name+'" loading="lazy" decoding="async">':b.name)+'</a><div class="bd"><h4><a href="'+b.href+'">'+b.name+'</a></h4><p class="clamp">'+k.charAt(0).toUpperCase()+k.slice(1)+'</p><div class="ft"><a href="'+b.href+'" aria-label="See '+b.name+' products and catalogues">'+ic('arrowR')+'Open</a><span>'+(b.n?b.n+(b.n===1?' product':' products'):b.books.length+(b.books.length===1?' catalogue':' catalogues'))+'</span></div></div></article>'}
+function brandsPage(){var bs=brandsAll();
+  return '<section class="phead"><div class="wrap"><a class="back" href="#/">'+ic('arrowL')+'Back to home</a><p class="eyebrow">Brands</p><h1 class="h1">Brands at the showroom.</h1>'+
+    '<p class="lead">'+bs.length+' brands of LED lights, fans, switches, MCBs, geysers, wires and appliances. Open a brand to see its products and catalogues, then ask us for today\'s price.</p></div></section>'+
+  '<section class="sec" style="padding-top:44px"><div class="wrap"><div class="grid4">'+bs.map(brandCard).join('')+'</div>'+
+    ctaBlock('Looking for another brand?','Tell us the brand and the model on WhatsApp and we will check for you.','Hi, I am looking for a brand I could not find on your website:')+'</div></section>'}
+function brandPage(slug){var b=brandOf(slug);if(!b)return notFound();var lg=LOGOS[b.name],kinds=bkinds(b);
+  var secs=Object.keys(b.cats).map(function(cid){var c=cat(cid),ps=b.cats[cid],lab=blabel(cid),chip=!(c.items||c.subs)&&c.id!=='fans'&&c.chips.some(function(x){return x[0]===b.name});
+    var all=chip?'#/c/'+cid+'?f='+encodeURIComponent(b.name):'#/c/'+cid;
+    return '<div class="blk"><div class="head row"><h2 class="h3" style="margin:0">'+b.name+' '+lab+'</h2><a class="more" href="'+all+'">'+(chip?'All '+b.name+' '+lab:'All '+lab)+' '+ic('arrowR')+'</a></div><div class="grid4">'+ps.slice(0,12).map(prodCard).join('')+'</div>'+
+      (ps.length>12?'<p class="bmore"><a href="'+all+'">'+(chip?'See all '+ps.length+' '+b.name+' '+lab:'See '+b.name+' and other '+lab)+' '+ic('arrowR')+'</a></p>':'')+'</div>'}).join('');
+  var books=b.books.length?'<div class="blk"><h2 class="h3">'+b.name+' catalogue'+(b.books.length>1?'s':'')+'</h2><div class="grid4">'+b.books.map(function(k){return bookCard(k,lg)}).join('')+'</div></div>':'';
+  return '<section class="phead"><div class="wrap"><a class="back" href="#/brand">'+ic('arrowL')+'All brands</a>'+
+    '<div class="bhead">'+(lg?'<span class="blogo"><img src="img/brands/'+lg+'.webp" width="168" height="66" alt="'+b.name+' logo" decoding="async"></span>':'')+'<div><p class="eyebrow">Brand</p><h1 class="h1">'+b.name+' at Deep Light House.</h1></div></div>'+
+    '<p class="lead">'+b.name+' '+joinAnd(kinds)+' from Deep Light House in APMC Market, Vashi, Navi Mumbai. '+(b.n?'See '+(b.n===1?'the model':'the '+b.n+' models')+' below'+(b.books.length?' and the '+b.name+' catalogue'+(b.books.length>1?'s':''):'')+', then ask us for today\'s price on WhatsApp.':'Browse the '+b.name+' catalogue'+(b.books.length>1?'s':'')+' below, then ask us for prices on WhatsApp.')+'</p>'+
+    '<div class="btns"><a class="btn amber" href="'+wa('Hi, I am looking for '+b.name+' '+joinAnd(kinds)+'. Can you share prices?')+'" target="_blank" rel="noopener">'+WAI+'Ask on WhatsApp</a><a class="btn ghost" href="#/about?s=visit">'+ic('pin')+'Visit the showroom</a></div></div></section>'+
+  '<section class="sec" style="padding-top:44px"><div class="wrap">'+secs+books+
+    ctaBlock('Looking for a '+b.name+' model?','Tell us the model on WhatsApp and we will check the price and stock.','Hi, I am looking for a '+b.name+' model:')+'</div></section>'}
+/* guides that belong to each section */
+var CATGUIDES={decorative:['chandelier-size','chandelier-for-low-ceiling','wall-light-height','crystal-or-led-ring-chandelier'],
+ architectural:['false-ceiling-lighting-plan','cob-downlight-or-panel-light','profile-light-guide','cove-lighting-led-strip','magnetic-track','12v-or-24v-strip'],
+ led:['how-many-lights-per-room','led-box-lumens-cri-beam-angle','warm-or-cool-white'],
+ fans:['bldc-fan-vs-regular-fan','ceiling-fan-size','exhaust-fan-size'],
+ switches:['modular-switch-buying-guide','gm-fourfive-switches-on-display'],
+ geysers:['geyser-size-guide'],wires:['house-wire-size-guide'],mcb:['mcb-rccb-rcbo-guide'],
+ outdoor:['outdoor-lights-ip-rating','solar-light-buying-guide'],solar:['solar-light-buying-guide','outdoor-lights-ip-rating'],
+ office:['how-many-lights-per-room','cob-downlight-or-panel-light','warm-or-cool-white']};
+function catGuides(c){var ids=(CATGUIDES[c.id]||[]).filter(function(i){return !!post(i)});if(!ids.length)return '';
+  return '<h2 class="h3" style="margin-top:52px">Guides for '+(c.lc||lcw(c.name))+'</h2><div class="gl">'+ids.map(function(i){var q=post(i);return '<a href="#/journal/'+i+'"><b>'+q.title+'</b><span>'+q.sum+'</span></a>'}).join('')+'</div>'}
+/* short answers on each section's main page. Every line repeats a fact the site already states elsewhere. */
+var SHOP_AT='Deep Light House in APMC Market, Sector 19, Vashi, Navi Mumbai';
+var CATFAQ={
+ decorative:[['Where can I see chandeliers and decorative lights in Navi Mumbai?','At '+SHOP_AT+'. Chandeliers, pendants, ceiling lights, wall lights and lamps are on display and switched on. The showroom is open every day from 10 am to 10 pm.'],
+  ['How do I choose the right chandelier size?','Add the length and width of the room in feet and use that number, in inches, as the diameter. A 12 by 14 ft room suits about 26 inches. Where people walk under it, keep the bottom at least 7 ft above the floor.'],
+  ['Do you have chandeliers for low ceilings?','Yes. Flush-mount and close-to-ceiling designs suit ceilings under 9 ft.'],
+  ['How do I get the price of a light?','Tap Ask price on the light, or send a photo of your room on WhatsApp. We reply with options and prices.']],
+ architectural:[['Where can I see magnetic track lights, COB lights and profile lights in Navi Mumbai?','At '+SHOP_AT+'. A working magnetic track system, COB lights, profile lights and LED strips are on display and switched on.'],
+  ['What should I decide before the false ceiling is made?','Choose the lights first. Each light needs its own cut-out size, depth and wiring point, and recessed tracks and profiles need their channel and driver position planned before POP work.'],
+  ['Should I use a 12 V or a 24 V LED strip?','12 V suits shelves, cabinets and short runs. For long runs, 24 V strips keep the light even from end to end.'],
+  ['Can I send my false ceiling drawing?','Yes. Send your layout on WhatsApp or bring it to the showroom, and we will suggest tracks, modules, profiles and strips.']],
+ led:[['Which LED light brands do you keep?','Philips, Panasonic, Wipro, Polycab, Havells, Crompton, Jaquar and Nortek. Their catalogues are on this page.'],
+  ['Warm, natural or cool white: which one should I buy?','Warm white (around 3000K) feels cosy for bedrooms and living rooms. Natural white (around 4000K) suits kitchens and study tables. Cool white (around 6500K) is bright for offices and shops.'],
+  ['How many lights does a room need?','Multiply the floor area in square feet by the lumens that kind of room needs for each square foot, then divide by the lumens of the light you like. A 10 by 12 ft bedroom comes to about four small downlights.']],
+ fans:[['Where can I compare BLDC fans in Navi Mumbai?','At '+SHOP_AT+'. Fans from Atomberg, Havells, Crompton, Orient, Polycab and other brands are on display side by side, so you can compare finishes, sizes and remotes.'],
+  ['Is a BLDC fan worth the extra cost?','A BLDC fan uses about 28 to 35 W against about 70 to 75 W for a regular fan, so it costs less than half to run. It is usually worth it for a fan that runs many hours a day.'],
+  ['Which fan size suits my room?','1200 mm suits most bedrooms and living rooms. Small rooms can take 900 mm, and a large hall needs 1400 mm or two fans.'],
+  ['Do you have designer fans and chandelier fans?','Yes. Luxury designer fans from brands such as Fanzart, Luft, Anemos and Magnific are on this page, and chandelier fans are under Decorative lighting.']],
+ switches:[['Which switch brands can I see at the showroom?','Legrand, Anchor, Roma, GM, Havells, Polycab, Schneider, Lauritz Knudsen, Goldmedal, Norisys, Kolors, Vihan, Belezza, Leon, Alemac, Wonder and Indo Asian, on a display wall where you can see and feel them.'],
+  ['Can I fit one brand\'s switch in another brand\'s plate?','Usually not. Switches fit only the plates of their own brand and series, so choose one series for the whole house.'],
+  ['What should I note down before I come?','Count the modules of each switchboard and take a photo of each box. Send us the list for a brand-wise quotation on WhatsApp.']],
+ geysers:[['Which geyser size do I need?','For a bathroom, 10 to 15 litres for one or two people and 25 litres for a family of three or four. For a kitchen sink, a small instant geyser of about 3 litres is enough.'],
+  ['Which geyser suits a high-rise flat?','One rated for high water pressure, often 8 bar. Check the pressure in your building first.'],
+  ['Which geyser brands do you keep?','Racold, Crompton, Havells, A. O. Smith, Venus and V-Guard.']],
+ wires:[['Which wire size is used for which load?','As a general guide, 1 to 1.5 sq mm for lights and fans, 2.5 sq mm for power sockets and geysers, and 4 sq mm for air conditioners. Your electrician confirms the size for each circuit.'],
+  ['What do FR and HFFR mean on a wire?','FR wires resist the spread of flame. HFFR wires also give off less smoke and no halogen gas.'],
+  ['Which wire brands do you keep?','House wires and cables from Polycab and Ultravolt.']],
+ mcb:[['What is the difference between an MCB and an RCCB?','An MCB trips on overload and short circuit and protects the wiring. An RCCB trips when current leaks and protects people from electric shock. A home needs both.'],
+  ['Which MCB rating do I need?','Your electrician picks each rating to suit the wire size and the load on that circuit. Bring the list and ask us for the matching MCBs.'],
+  ['Which MCB brands do you keep?','Legrand, Polycab, Schneider, Indo Asian, Anchor and Lauritz Knudsen.']],
+ outdoor:[['Which IP rating do I need outdoors?','IP44 is the least for a covered balcony. For an open terrace, a garden, a gate or a compound wall, choose IP65 or above.'],
+  ['Which outdoor light goes where?','Flood lights for building fronts and compounds, street lights for society roads and parking, bollards for paths and driveways, pole lights for gate pillars, and spike lights for plants and lawns.'],
+  ['Warm or cool white outdoors?','Warm white suits gardens, gates and balconies. Cool white suits compounds, parking areas and security lighting.']],
+ solar:[['Where does a solar light make sense?','At gates, gardens, terraces and compounds where wiring is hard. It charges in the day and lights up by itself at night.'],
+  ['How do I choose a solar light?','Compare the lumens, the battery and the panel, not the big watt number on the box. Fix it where the panel gets direct sun for most of the day.'],
+  ['Do solar lights work in the monsoon?','Yes, but the backup is shorter on cloudy days, so pick a bigger battery and panel.']],
+ office:[['Which lights suit an office?','Hanging profile lights over desks and meeting tables, panel lights for even light across work areas, and cylinder lights for receptions and passages.'],
+  ['Which colour of light is right for an office?','4000K natural white suits most offices. 3000K warm white feels softer in cabins, cafes and reception areas.'],
+  ['Can office lights be made to size?','Many of the hanging lights are made to order in the size and colour you need. Tell us the size of your table or room.']],
+ appliances:[['Which appliances can I see at the showroom?','Atomberg smart door locks, the Atomberg Intellon water purifier, Atomberg mixer grinders and a cold press juicer, and air purifiers from Honeywell and Philips.'],
+  ['Will a smart lock fit my door?','A smart lock needs a wooden door of the right thickness. Tell us how thick your door is and which way it opens.'],
+  ['Which air purifier suits my room?','Air purifiers are made for a room size. Tell us the size of your room and we will suggest a model.']]};
+function catFaq(c){var q=CATFAQ[c.id];if(!q)return '';
+  return '<h2 class="h3" style="margin-top:52px">Common questions</h2><div class="faqlist cfaq">'+q.map(function(x){return '<details class="faq"><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join('')+'</div>'}
+/* the FAQ page, in groups. FAQ_K gives each question its group, in the order of FAQ. */
+var FAQ_G=[['S','The showroom and buying'],['L','Lights'],['F','Fans'],['E','Switches, wiring and geysers'],['A','Appliances']];
+var FAQ_K='SSSSSSSS'+'F'+'L'+'S'+'LLLLLLLLLLLLLL'+'FFFF'+'EEEE'+'SSS'+'LLLLLLLL'+'F'+'EEEE';
+(function(){var N=[
+ ['S','Do you sell online?','No. This website shows what is on display. To buy, visit the showroom, call us or send a WhatsApp message.'],
+ ['S','How do I get the price of a product?','Tap Ask price on the product, or add products to your enquiry list and send it on WhatsApp. We reply with today\'s price and availability.'],
+ ['S','Can I get a quotation for my whole flat?','Yes. Send your list, floor plan or photos through Get a quote or on WhatsApp, and we reply with a brand-wise quotation.'],
+ ['S','How do I reach the showroom?','We are on MAFCO Road in APMC Market, Sector 19, Vashi, opposite Dana Bhandar. Tap Get directions on this website to open the route in Google Maps.'],
+ ['S','What is your phone and WhatsApp number?','WhatsApp and calls: +91 91371 76461. You can also call +91 99303 30262 or +91 99303 30448.'],
+ ['S','Do you have a showroom in Nerul, Kharghar or Panvel?','We have one showroom, in APMC Market, Vashi. We deliver the same day across Navi Mumbai, from Airoli to Panvel, Ulwe and Uran.'],
+ ['S','Since when has Deep Light House been open?','Since 2012.'],
+ ['L','Do you have lights for offices and shops?','Yes. Hanging profile lights, acoustic hanging lights, panel lights and cylinder lights for offices, clinics, cafes and studios, and magnetic track lights for shops and showrooms.'],
+ ['L','Where can I see a magnetic track light working?','At our showroom in Vashi. A magnetic track system is fitted there and switched on.'],
+ ['F','Which fan brands do you keep?','Atomberg, Havells, Crompton, Orient, Polycab and Kuhl, exhaust fans from Wadbros, and designer fans from brands such as Fanzart, Luft and Anemos.'],
+ ['F','Do you have designer fans and chandelier fans?','Yes. See the luxury fans on the Fans page and the chandelier fans under Decorative lighting, then ask us for the price.'],
+ ['E','Which switch brands do you keep?','Legrand, Anchor, Roma, GM, Havells, Polycab, Schneider, Lauritz Knudsen, Goldmedal, Norisys, Kolors, Vihan, Belezza, Leon, Alemac, Wonder and Indo Asian.'],
+ ['A','Do you sell smart door locks?','Yes. Atomberg SL1 and Azhero smart door locks, in black and rose gold.'],
+ ['A','Which air purifiers do you have?','Honeywell Air Touch and Move Pure models, and Philips air purifiers. Tell us your room size and we will suggest a model.'],
+ ['A','Do you sell water purifiers and mixer grinders?','Yes. The Atomberg Intellon water purifier, Atomberg mixer grinders and a cold press juicer.']];
+ if(FAQ_K.length!==FAQ.length){console.error('FAQ groups do not match the FAQ list');return}
+ N.forEach(function(x){FAQ.push([x[1],x[2]]);FAQ_K+=x[0]})})();
+function faqGroups(){
+  var jump='<div class="faq-jump" role="navigation" aria-label="FAQ sections">'+FAQ_G.map(function(g){return '<a href="#faq-'+g[0]+'" data-jump="faq-'+g[0]+'">'+g[1]+'</a>'}).join('')+'</div>';
+  return jump+FAQ_G.map(function(g){var qs=FAQ.filter(function(x,i){return (FAQ_K.charAt(i)||'S')===g[0]});
+    return qs.length?'<h2 class="faq-h" id="faq-'+g[0]+'">'+g[1]+'</h2><div class="faqlist">'+qs.map(function(x){return '<details class="faq"><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join('')+'</div>':''}).join('')}
+function factsBlock(){
+  var F=[['Showroom','Deep Light House, a lighting and electrical showroom, since 2012'],
+   ['Address','Shop No. 6, Mathadi Bhavan, MAFCO Road, APMC Market, Sector 19, Vashi, Navi Mumbai 400703. Opposite Dana Bhandar'],
+   ['Open','Every day, 10 am to 10 pm'],
+   ['Call or WhatsApp','<a href="tel:+919137176461">+91 91371 76461</a>'],
+   ['Other phones','<a href="tel:+919930330262">+91 99303 30262</a>, <a href="tel:+919930330448">+91 99303 30448</a>'],
+   ['On display','Decorative and architectural lighting, LED lights, office, outdoor and solar lights, fans, switches, geysers, wires, MCBs and home appliances'],
+   ['Delivery','Same day across Navi Mumbai, from Airoli to Panvel, Ulwe and Uran'],
+   ['Parking','Available near the shop'],
+   ['Buying','No online orders. Visit, call or WhatsApp us for today\'s price']];
+  return '<section class="sec glance-sec"><div class="wrap"><div class="head"><p class="eyebrow">At a glance</p><h2 class="h2">The showroom in short.</h2></div><dl class="glance">'+F.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl></div></section>'}
 /* ---------- module: launch ---------- */
 /* Share buttons, the map on the About page, recently viewed products, the privacy page, WhatsApp buttons that follow the
    page, and visit counting. Visit counting stays off until GA_ID is set: nothing loads and nothing is sent without it.
@@ -1938,6 +2079,7 @@ function ctxMsg(r){var p=(r&&r.p)||[];
     var lab=tg?(brandcat?tg[1]+' '+(c.id==='led'?'LED lights':c.id==='mcb'?'MCBs':(c.lc||c.name.toLowerCase())):tg[1].toLowerCase()):(c.id==='led'?'LED lights':c.id==='mcb'?'MCBs':c.name.toLowerCase());
     return 'Hi, I am looking at '+lab+' on your website. Can you help me choose?'}
   if(p[0]==='cat'&&p[1]&&CATBOOKS[p[1]])return 'Hi, I was looking at the '+CATBOOKS[p[1]].name+' catalogue on your website. Can you share prices for these models?';
+  if(p[0]==='brand'&&p[1]&&brandOf(p[1]))return 'Hi, I am looking for '+brandOf(p[1]).name+' '+joinAnd(bkinds(brandOf(p[1])))+'. Can you share prices?';
   if(p[0]==='journal'&&p[1]&&post(p[1]))return 'Hi, I read "'+post(p[1]).title+'" on your website and have a question.';
   return WA_HELLO}
 HOOKS.push(function(r){var m=ctxMsg(r);document.querySelectorAll('[data-wactx]').forEach(function(a){a.href=wa(m);a.target='_blank';a.rel='noopener'})});

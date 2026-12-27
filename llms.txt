@@ -1,0 +1,87 @@
+# Deep Light House
+
+> Lighting and electrical showroom in APMC Market, Vashi, Navi Mumbai, India, open since 2012. Decorative and architectural lighting, LED lights, office, outdoor and solar lights, fans, switches, geysers, wires, MCBs and home appliances are on display. The website is a catalogue of what the showroom keeps. It does not sell online: customers visit, call or send a WhatsApp message.
+
+## Key facts
+- Name: Deep Light House
+- Address: Shop No. 6, Mathadi Bhavan, MAFCO Road, APMC Market, Sector 19, Vashi, Navi Mumbai 400703, Maharashtra, India (opposite Dana Bhandar)
+- Open: every day, 10 am to 10 pm, India time
+- Phone and WhatsApp: +91 91371 76461. Other phones: +91 99303 30262, +91 99303 30448
+- Email: deep.dp14@gmail.com
+- Map: https://maps.app.goo.gl/42VhW3FLm5S5XVSr8
+- Delivery: same day across Navi Mumbai, from Airoli to Panvel, Ulwe and Uran
+- Prices: most products say "Ask price". The showroom replies on WhatsApp with the price of the day.
+- Lights on display are switched on, so colour and brightness can be compared in person.
+
+## Sections
+- [Decorative Lighting](https://deeplighthouse.github.io/c/decorative/): Chandeliers, chandelier fans, pendant lights, LED ceiling lights, wall lights and lamps in brass, crystal, smoked glass and fabric.
+- [Architectural Lighting](https://deeplighthouse.github.io/c/architectural/): Magnetic track lights, LED strips, COB lights, downlights, profile lights, silicon profiles and wall washers for homes, offices and shops.
+- [LED Lights](https://deeplighthouse.github.io/c/led/): Everyday LED lighting for homes, offices and shops: panels, downlights, COB and spot lights, strips, battens, bulbs, wall and outdoor lights.
+- [Fans](https://deeplighthouse.github.io/c/fans/): Ceiling, pedestal, wall, exhaust and luxury designer fans from many brands on display side by side, so you can compare finishes, sizes, remotes and BLDC...
+- [Switches](https://deeplighthouse.github.io/c/switches/): Modular switches and plates from 17 brands, in glass, metal and coloured finishes. See and feel them on the display wall.
+- [Geysers](https://deeplighthouse.github.io/c/geysers/): Storage and instant water heaters from six brands. See them at the showroom and ask us which size suits your bathroom or kitchen.
+- [Wires](https://deeplighthouse.github.io/c/wires/): House wires and cables from Polycab and Ultravolt. Ask us which size and type suit your wiring work.
+- [MCBs](https://deeplighthouse.github.io/c/mcb/): MCBs and switchgear from six brands to protect your home wiring. Ask us which rating and type suit each circuit.
+- [Outdoor Lighting](https://deeplighthouse.github.io/c/outdoor/): Wall lights, wall washers, gate lights, bollards, pole and post top lights, spike, step, bulkhead and inground lights, flood lights and street lights for...
+- [Office Lights](https://deeplighthouse.github.io/c/office/): Hanging profile lights, acoustic hanging lights, panel lights and cylinder lights for offices, clinics, gyms, cafes and studios.
+- [Solar Lights](https://deeplighthouse.github.io/c/solar/): Solar street lights, flood lights, wall lights and bollard lights that charge in the day and switch on at night, with no wiring to the mains.
+- [Appliances](https://deeplighthouse.github.io/c/appliances/): Smart door locks, water purifiers, mixer grinders and air purifiers from Atomberg, Honeywell and Philips. See them at the showroom and ask us for the price.
+
+## Brands
+- [ACO fans](https://deeplighthouse.github.io/brand/aco/): ACO fans at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 12 models and the ACO catalogue, then ask for today's price.
+- [AMJ fans](https://deeplighthouse.github.io/brand/amj/): AMJ fans at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 3 models and the AMJ catalogue, then ask for today's price.
+- [Anchor switches and MCBs](https://deeplighthouse.github.io/brand/anchor/): Anchor switches and MCBs at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 7 models and the Anchor catalogues, then ask for today's price.
+- [Atomberg fans and appliances](https://deeplighthouse.github.io/brand/atomberg/): Atomberg fans and appliances at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 35 models and the Atomberg catalogues, then ask for today's price.
+- [Crompton geysers, fans and LED lights](https://deeplighthouse.github.io/brand/crompton/): Crompton geysers, fans and LED lights at Deep Light House, APMC Market, Vashi, Navi Mumbai.
+- [Fanzart fans and decorative lights](https://deeplighthouse.github.io/brand/fanzart/): Fanzart fans and decorative lights at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 19 models and the Fanzart catalogue, then ask for today's price.
+- [Havells fans, LED lights, geysers and switches](https://deeplighthouse.github.io/brand/havells/): Havells fans, LED lights, geysers and switches at Deep Light House, APMC Market, Vashi, Navi Mumbai.
+- [Honeywell appliances](https://deeplighthouse.github.io/brand/honeywell/): Honeywell appliances at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 10 models and the Honeywell catalogue, then ask for today's price.
+- [Hybec fans](https://deeplighthouse.github.io/brand/hybec/): Hybec fans at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 10 models and the Hybec catalogue, then ask for today's price.
+- [Indo Asian switches and MCBs](https://deeplighthouse.github.io/brand/indo-asian/): Indo Asian switches and MCBs at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 11 models and the Indo Asian catalogues, then ask for today's price.
+- [Kanz fans](https://deeplighthouse.github.io/brand/kanz/): Kanz fans at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 8 models and the Kanz catalogue, then ask for today's price.
+- [Lauritz Knudsen MCBs and switches](https://deeplighthouse.github.io/brand/lauritz-knudsen/): Lauritz Knudsen MCBs and switches at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 2 models and the Lauritz Knudsen catalogues, then ask for...
+- [Legrand switches and MCBs](https://deeplighthouse.github.io/brand/legrand/): Legrand switches and MCBs at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 8 models and the Legrand catalogues, then ask for today's price.
+- [Oltao fans](https://deeplighthouse.github.io/brand/oltao/): Oltao fans at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 15 models and the Oltao catalogue, then ask for today's price.
+- [Orient fans](https://deeplighthouse.github.io/brand/orient/): Orient fans at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 15 models and the Orient catalogue, then ask for today's price.
+- [Philips fans, LED lights and appliances](https://deeplighthouse.github.io/brand/philips/): Philips fans, LED lights and appliances at Deep Light House, APMC Market, Vashi, Navi Mumbai.
+- [Polycab switches, MCBs, wires and LED lights](https://deeplighthouse.github.io/brand/polycab/): Polycab switches, MCBs, wires and LED lights at Deep Light House, APMC Market, Vashi, Navi Mumbai.
+- [Schneider MCBs and switches](https://deeplighthouse.github.io/brand/schneider/): Schneider MCBs and switches at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 4 models and the Schneider catalogues, then ask for today's price.
+- [Wadbros fans](https://deeplighthouse.github.io/brand/wadbros/): Wadbros fans at Deep Light House, APMC Market, Vashi, Navi Mumbai. See 13 models and the Wadbros catalogue, then ask for today's price.
+
+## Buying guides
+- [Crystal or LED Ring Chandelier: Which to Pick?](https://deeplighthouse.github.io/journal/crystal-or-led-ring-chandelier/): A crystal chandelier gives a classic, rich look. An LED ring chandelier gives a clean, modern look.
+- [GM FourFive Switches on Display](https://deeplighthouse.github.io/journal/gm-fourfive-switches-on-display/): See GM FourFive modular switches with Wavio and Casaviva cover plates on a live display at Deep Light House, APMC Market, Vashi, Navi Mumbai.
+- [BLDC Ceiling Fans](https://deeplighthouse.github.io/journal/bldc-ceiling-fan-savings/): A BLDC ceiling fan costs less than half to run than an old induction fan. Compare BLDC fans from Atomberg, Crompton, Havells, Orient and Polycab at our...
+- [LED Strip Lights](https://deeplighthouse.github.io/journal/led-strips-in-stock/): LED strips from 3 mm to 10 mm wide, in 12 V and 24 V, lit on a display rail at Deep Light House, APMC Market, Vashi. Compare colours before you buy.
+- [False Ceiling Lights: Plan Before POP Work](https://deeplighthouse.github.io/journal/false-ceiling-lighting-plan/): Choose lights before the false ceiling is made. Cut-out sizes, depth, driver access, spacing and switches, in the order to decide them. Showroom in Vashi.
+- [BLDC Fan vs Regular Fan: Is It Worth It?](https://deeplighthouse.github.io/journal/bldc-fan-vs-regular-fan/): A BLDC fan uses about 30 W against 75 W for a regular fan. See what that saves in a year, what else changes, and compare fans at our Vashi showroom.
+- [New Flat Checklist: Lights, Fans, Switches](https://deeplighthouse.github.io/journal/new-flat-lighting-checklist/): What a new 2 BHK needs room by room: lights, fans, geysers, exhaust fans and switches. The right order to decide, and what to bring. Showroom in Vashi.
+- [How to Choose Modular Switches for Home](https://deeplighthouse.github.io/journal/modular-switch-buying-guide/): Count the modules on each board, pick one brand and series, then the plate finish. 6 A or 16 A, USB sockets, smart switches. See them in Vashi.
+- [COB Light vs Panel Light vs Downlight](https://deeplighthouse.github.io/journal/cob-downlight-or-panel-light/): COB lights give a focused beam with less glare. Panels and downlights light the whole room. See which one goes where, with a simple comparison table.
+- [Profile Lights: Types, Uses and Planning](https://deeplighthouse.github.io/journal/profile-light-guide/): A profile light is an LED strip in an aluminium channel with a diffuser. See the types, where each works, and what to plan before POP and carpentry.
+- [Ceiling Fan Size for Your Room: Simple Chart](https://deeplighthouse.github.io/journal/ceiling-fan-size/): 1200 mm suits most rooms, 900 mm small rooms, 1400 mm or two fans for big halls. A simple chart, with tips for low ceilings and false ceilings.
+- [How Many Lights Does a Room Need?](https://deeplighthouse.github.io/journal/how-many-lights-per-room/): Multiply the room's area by the lumens it needs for each square foot. A simple table by room, worked examples and spacing rules for downlights.
+- [Cove Lighting: How to Choose the LED Strip](https://deeplighthouse.github.io/journal/cove-lighting-led-strip/): How many metres of LED strip a cove needs, how bright it should be, COB or regular strip, and how the cove is made for an even glow. Showroom in Vashi.
+- [Living Room Lighting in Three Layers](https://deeplighthouse.github.io/journal/living-room-lighting/): Light a living room with three layers: general, task and accent. A worked example for a flat, the usual mistakes, and lights to see switched on in Vashi.
+- [Chandelier for a Low Ceiling: What Works](https://deeplighthouse.github.io/journal/chandelier-for-low-ceiling/): Keep 7 ft clear under a chandelier where people walk. See which shapes suit a 9 to 10 ft flat ceiling and how to fix one safely. Showroom in Vashi.
+- [Which Geyser Size for Your Family?](https://deeplighthouse.github.io/journal/geyser-size-guide/): 10 to 15 litres for one or two people, 25 litres for a family of three or four, a small instant geyser for the kitchen. Plus what to check in a high-rise.
+- [Wall Light Height: Where and How High to Fit](https://deeplighthouse.github.io/journal/wall-light-height/): Fit most wall lights about 5 to 5.5 ft above the floor. See the right height for a bedside, mirror, passage and stairs, and what to plan before paint.
+- [Bedroom Lighting: What to Fit and Where](https://deeplighthouse.github.io/journal/bedroom-lighting/): A bedroom needs soft warm light, a reading light by the bed, a clear mirror light and a switch within reach. A simple plan, with lights to see in Vashi.
+- [Kitchen Lighting: Ceiling, Counter, Cabinets](https://deeplighthouse.github.io/journal/kitchen-lighting/): A kitchen needs even ceiling light and a strip under the wall cabinets so your shadow stays off the counter. Where each light goes and what to plan.
+- [TV Wall Lighting Without Glare: Strips, Spots](https://deeplighthouse.github.io/journal/tv-wall-lighting/): The best light for a TV wall is a soft warm glow behind the screen. Where strips and profiles go, where spots should not go, and what to plan first.
+- [House Wire Size Guide: Lights, Geyser, AC](https://deeplighthouse.github.io/journal/house-wire-size-guide/): Usual house wire sizes: 1 to 1.5 sq mm for lights, 2.5 sq mm for sockets and geysers, 4 sq mm for ACs. Plus FR and HFFR wires in simple words.
+- [MCB vs RCCB vs RCBO: What Your Home Needs](https://deeplighthouse.github.io/journal/mcb-rccb-rcbo-guide/): An MCB trips on overload and short circuit. An RCCB trips on leakage and protects people from shock. A home needs both. Explained in simple words.
+- [Outdoor Lights and IP Ratings Made Simple](https://deeplighthouse.github.io/journal/outdoor-lights-ip-rating/): IP44 for a covered balcony, IP65 or above for an open terrace, garden or gate. What the numbers mean and what to check for monsoon and sea air.
+- [Solar Lights for Home: How to Choose](https://deeplighthouse.github.io/journal/solar-light-buying-guide/): Choose a solar light by its lumens, battery and panel, not the watt number on the box. Types, placement, sensor modes and what to expect in the monsoon.
+- [Exhaust Fan Size for Bathroom and Kitchen](https://deeplighthouse.github.io/journal/exhaust-fan-size/): 150 mm suits most bathrooms and 200 to 250 mm most kitchens. How to choose by room size, plastic or metal, and what to measure before you buy.
+- [How to Read an LED Light Box: Lumens, CRI](https://deeplighthouse.github.io/journal/led-box-lumens-cri-beam-angle/): Lumens show brightness, kelvin the colour, CRI how true colours look, beam angle the spread. A simple table of what each number on an LED box means.
+- [Warm, Natural or Cool White: Which Room?](https://deeplighthouse.github.io/journal/warm-or-cool-white/): Warm white for bedrooms and living rooms, natural white for kitchens and study, cool white for work areas. A simple table of kelvin numbers by room.
+- [How Big Should Your Chandelier Be?](https://deeplighthouse.github.io/journal/chandelier-size/): Add the room's length and width in feet and use that number, in inches, as the chandelier's diameter. Plus the right height over a floor and a table.
+- [12 V or 24 V LED Strip: Which to Use?](https://deeplighthouse.github.io/journal/12v-or-24v-strip/): 12 V strips suit shelves, cabinets and short coves. 24 V strips keep long runs evenly bright. Plus the driver and profile you need for a clean line.
+- [Magnetic Track Lights: How They Work](https://deeplighthouse.github.io/journal/magnetic-track/): A magnetic track is a slim rail where spots, linear lights and pendants clip on with magnets. Where it suits and what to plan before the false ceiling.
+
+## More
+- [Frequently asked questions](https://deeplighthouse.github.io/faq/)
+- [About the showroom, address and hours](https://deeplighthouse.github.io/about/)
+- [Brand catalogues](https://deeplighthouse.github.io/cat/)
+- [Send an enquiry](https://deeplighthouse.github.io/enquiry/)
