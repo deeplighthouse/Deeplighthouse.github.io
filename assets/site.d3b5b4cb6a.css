@@ -912,3 +912,14 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
   .lc-head{grid-area:head}.lc-photo{grid-area:photo}.lc-side{grid-area:side}
   .lc-photo{align-self:start}
 }
+
+/* === catalogues: list page and the watermark on catalogue pages === */
+.cgrp{scroll-margin-top:76px}
+.eyl{color:inherit;text-decoration:none}
+.eyl:hover{text-decoration:underline}
+/* a light, repeated shop name over every catalogue page; it lets taps through and stays out of the way of small print */
+.cpage{position:relative}
+.cpage::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='250'%3E%3Ctext x='170' y='132' text-anchor='middle' transform='rotate(-28 170 125)' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='24' letter-spacing='1' fill='%23ffffff' fill-opacity='.2' stroke='%230f172a' stroke-opacity='.17' stroke-width='.7'%3EDeep Light House%3C/text%3E%3C/svg%3E") 0 0/340px 250px}
+.cpage.big::after{width:220%}
+@media(min-width:900px){.cpage::after{background-size:460px 338px}}
