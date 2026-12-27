@@ -1017,3 +1017,4 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
 .pshot{margin:28px 0 0;max-width:380px}
 .pshot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
 .pshot figcaption{font-size:13px;color:#5b6576;margin-top:8px}
+@media(min-width:1024px) and (max-width:1279px){.chip-lbl{left:12px;bottom:14px;max-width:calc(100% - 24px);font-size:12px;padding:7px 11px;gap:5px;border-radius:16px;line-height:1.2}}
