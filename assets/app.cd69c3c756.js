@@ -55,6 +55,9 @@ var STAR='<svg class="i f" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2
 var STARS=STAR+STAR+STAR+STAR+STAR;
 
 var IMG={
+ 'gp-chandelier':['img/gp-chandelier.jpg',1200,750,'A crystal chandelier and an LED ring chandelier switched on side by side at the showroom'],
+ 'gp-gm':['img/gp-gm-fourfive.jpg',1200,750,'GM FourFive switch plates in chrome and gold finishes'],
+ 'gp-bldc':['img/gp-bldc-fans.jpg',1200,750,'Two BLDC ceiling fans with wood finish blades'],
  brass:['img/hero-brass-chandelier.jpg',1060,772,'Brass chandelier with white fabric shades'],
  crystal:['img/crystal-chandelier.jpg',470,516,'Black and brass chandelier with clear crystal shades'],
  ringp:['img/dining-pendant.jpg',462,800,'Ring pendant with smoked glass shades over a dining table'],
@@ -223,6 +226,18 @@ var BROWSE=[
 ];
 
 var POSTS=[
+ {id:'crystal-or-led-ring-chandelier',tag:'Google post',date:'27 December 2026',img:'gp-chandelier',title:'Crystal chandelier or LED ring chandelier: which one would you pick?',
+  sum:'Crystal for a classic, sparkling look, LED rings for a clean, modern one. See both switched on at the showroom.',
+  seoTitle:'Crystal or LED Ring Chandelier: Which to Pick? | Deep Light House',seoDesc:'A crystal chandelier gives a classic, rich look. An LED ring chandelier gives a clean, modern look. See both switched on at our chandelier showroom in Vashi, Navi Mumbai.',
+  body:'<p>Crystal chandelier or LED ring chandelier: which one would you pick for your home?</p><p>A crystal chandelier gives a classic, rich look, with light that sparkles across the ceiling. It suits a living room, a dining area or a double-height hall.</p><p>An LED ring chandelier gives a clean, modern look with soft, even light, and it is easy to clean and uses little power. It suits a modern living room, a bedroom or a duplex staircase.</p><p>Can\'t decide? See both switched on at our chandelier showroom in Vashi and compare them in person. We have crystal, LED ring, pendant and modern designer chandeliers in many sizes, and our team helps you pick the right size for your room.</p><p>Looking for a chandelier shop in Navi Mumbai? We\'re in APMC Market, Vashi, a short drive from Nerul, Belapur, Kharghar and Ghansoli.</p><p><a href="#/c/decorative?f=chandeliers">See the chandeliers on this site</a></p>'},
+ {id:'gm-fourfive-switches-on-display',tag:'Google post',date:'25 December 2026',img:'gp-gm',title:'GM FourFive modular switches on a live display at our Vashi showroom',
+  sum:'Try GM FourFive switches with Wavio and Casaviva cover plates in white, silver grey, graphite and rose gold before you buy.',
+  seoTitle:'GM FourFive Switches on Display in Vashi | Deep Light House',seoDesc:'See GM FourFive modular switches with Wavio and Casaviva cover plates on a live display at Deep Light House, APMC Market, Vashi, Navi Mumbai.',
+  body:'<p>See GM FourFive modular switches on a live display at our Vashi showroom.</p><p>Switches are something you touch every day, so the look and feel matter. At Deep Light House you can try GM FourFive switches with Wavio and Casaviva cover plates in white, silver grey, graphite and rose gold finishes before you buy.</p><p>Choose soft-touch switches, dimmers, fan regulators, sockets and Type-C USB fast charging sockets, all in one range, so every room in your new home looks matching. Our team helps you plan the right switches for your living room, bedroom and kitchen.</p><p>Looking for a GM switches shop in Navi Mumbai? You can also pick your LED lights and ceiling fans in the same visit.</p><p>We\'re in APMC Market, Vashi, a short drive from Nerul, Belapur, Kharghar and Ghansoli.</p><p><a href="#/c/switches?f=GM">See GM switches on this site</a> or <a href="#/cat/gmswitches">open the GM FourFive catalogue</a>.</p>'},
+ {id:'bldc-ceiling-fan-savings',tag:'Google post',date:'23 December 2026',img:'gp-bldc',title:'Switch to a BLDC ceiling fan and save around \u20b91,500 a year on every fan',
+  sum:'A BLDC fan costs less than half to run, stays quiet and holds its speed on inverter and low voltage.',
+  seoTitle:'BLDC Ceiling Fans in Vashi, Navi Mumbai | Deep Light House',seoDesc:'A BLDC ceiling fan costs less than half to run than an old induction fan. Compare BLDC fans from Atomberg, Crompton, Havells, Orient and Polycab at our fan showroom in Vashi.',
+  body:'<p>Switch to a BLDC ceiling fan and save around \u20b91,500 a year on every fan.</p><p>An old induction fan uses about 75W and a BLDC fan about 35W, so it costs less than half to run 16 hours a day. BLDC fans are quiet, don\'t overheat and hold their speed on inverter and low voltage, which helps during power cuts.</p><p>Looking for a BLDC fan shop in Navi Mumbai or a ceiling fan showroom in Vashi? Compare energy saving BLDC fans from Atomberg, Crompton, Havells, Orient and Polycab, including remote control fans, underlight fans with LED light and decorative designer fans in 900, 1200 and 1400 mm sizes.</p><p>Our team helps you pick the right fan size for your bedroom, living room or hall, and you can choose matching LED lights and switches for your new home in the same visit.</p><p>We\'re in APMC Market, Vashi, a short drive from Nerul, Belapur, Kharghar and Ghansoli.</p><p><a href="#/c/fans">See the fans on this site</a> or <a href="#/c/fans?s=save">work out your own saving</a>.</p>'},
  {id:'led-strips-in-stock',tag:'Showroom update',date:'December 2026',img:'strips',title:'New at the showroom: LED strips from 3 mm to 10 mm',
   sum:'LED strips from 3 mm to 10 mm wide, in 12 V and 24 V, now on display and in stock.',
   body:'<p>We have added a full range of LED strips at the showroom, from slim 3 mm strips for tight profiles to 10 mm strips for brighter coves.</p><p>They come in 12 V and 24 V. You can see them lit on the display rail, compare colours side by side, and pick the profile and driver to go with them.</p><h2>Not sure which one you need?</h2><p>Bring a photo or a drawing of the space, or send it on WhatsApp, and we will suggest the strip, profile and driver. Our guide on <a href="#/journal/12v-or-24v-strip">12 V or 24 V strips</a> explains the main choice.</p>'},
@@ -575,8 +590,8 @@ function home(){
   '<section class="white trust-band"><div class="wrap">'+trust()+'</div></section>'+
   homeReviews()+
   '<section class="sec"><div class="wrap">'+
-    '<div class="head row"><div><p class="eyebrow">From the journal</p><h2 class="h2">Lighting guides and showroom news.</h2></div><a class="more" href="#/journal">All articles '+ic('arrowR')+'</a></div>'+
-    '<div class="posts">'+POSTS.slice(0,3).map(postCard).join('')+'</div>'+
+    '<div class="head row"><div><p class="eyebrow">From our Google posts</p><h2 class="h2">Latest from the showroom.</h2></div><a class="more" href="#/journal">Buying guides '+ic('arrowR')+'</a></div>'+
+    '<div class="posts">'+POSTS.filter(function(x){return x.tag==='Google post'}).slice(0,3).map(postCard).join('')+'</div>'+
   '</div></section>';
 }
 
