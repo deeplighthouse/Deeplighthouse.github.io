@@ -759,11 +759,14 @@ var SRCH=(function(){
       if(ns.indexOf(v+' ')===0)b=Math.max(b,500);
       else if(ns.indexOf(v)===0)b=Math.max(b,40);
       else if((' '+ns).indexOf(' '+v+' ')>0)b=Math.max(b,10)}
+    /* a name that holds the typed words whole ranks level with one that only starts with those letters, so "fan" lists fans in the shop's own order and not only names like Fanzart */
+    if(b===40){for(i=0;i<T.v.length;i++)if((' '+ns).indexOf(' '+T.v[i]+' ')>=0){b=10;break}}
     return tot+b;
   }
   function run(T,need){
     var r={c:[],p:[],b:[],g:[],total:0,hl:T.hl},i,e,s;
-    for(i=0;i<IDX.length;i++){e=IDX[i];s=score(e,T,need);if(s)r[e.t].push({e:e,s:s})}
+    /* a product with its price on the site ranks a little higher among equal matches, as it does on the fans page */
+    for(i=0;i<IDX.length;i++){e=IDX[i];s=score(e,T,need);if(s&&e.x&&e.x.price)s+=15;if(s)r[e.t].push({e:e,s:s})}
     ['c','p','b','g'].forEach(function(k){
       r[k].sort(function(a,b){return b.s-a.s||a.e.o-b.e.o});
       /* a category or guide that only mentions the word in its small print is dropped when better ones matched */
