@@ -32,7 +32,7 @@ svg.f{fill:currentColor;stroke:none}
 .hint{background:var(--bar);color:#fff}
 .hint p{display:flex;align-items:center;justify-content:center;gap:9px;height:46px;font-family:var(--head);font-weight:600;font-size:14px;letter-spacing:.03em;text-transform:uppercase}
 .hint svg{color:var(--amber)}
-.wall{display:grid;gap:4px;background:var(--navy);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a a" "b b" "e e" "c d" "f g" "h o" "s s" "q p" "n n"}
+.wall{display:grid;gap:4px;background:var(--navy);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a a" "b b" "e e" "c d" "f g" "h o" "s s" "q p" "n n" "t t"}
 .wall a{position:relative;display:block;overflow:hidden;background:#1e293b;text-decoration:none}
 .wall a img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
 .wall a:hover img{transform:scale(1.03)}
@@ -42,7 +42,7 @@ svg.f{fill:currentColor;stroke:none}
 .chip-lbl{position:absolute;left:14px;bottom:14px;z-index:1;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--navy);font-family:var(--head);font-weight:600;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(15,23,42,.18)}
 .chip-lbl svg{width:14px;height:14px}
 @media(min-width:768px){
-  .wall{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-template-rows:1fr .8fr 1fr;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr 1fr;grid-template-areas:"a b b b s p" "a e e q o o" "a c d f g h" "n n n n n n";grid-template-rows:1fr .8fr 1fr .62fr;height:clamp(635px,calc((100vh - 106px)*1.2214),953px)}
+  .wall{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-template-rows:1fr .8fr 1fr;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr 1fr;grid-template-areas:"a b b b s p" "a e e q o o" "a c d f g h" "n n n t t t";grid-template-rows:1fr .8fr 1fr .62fr;height:clamp(635px,calc((100vh - 106px)*1.2214),953px)}
   .wall .a,.wall .b,.wall .c,.wall .d,.wall .e,.wall .f,.wall .g,.wall .h,.wall a.o,.wall a.s,.wall a.q{height:auto}
   .chip-lbl{left:22px;bottom:22px;font-size:14px;padding:9px 16px}
 }
@@ -1018,6 +1018,10 @@ html.nav-lock{overflow:hidden;scrollbar-gutter:stable}
 .wall a.n{grid-area:n;height:150px;background:#f0f3f7}
 .wall a.n img{object-fit:contain;background:#f0f3f7}
 @media(min-width:768px){.wall a.n{height:auto}}
+/* === Touch switches and home automation: home tile, same kind as Sensors === */
+.wall a.t{grid-area:t;height:150px;background:#f0f3f7}
+.wall a.t img{object-fit:contain;background:#f0f3f7}
+@media(min-width:768px){.wall a.t{height:auto}}
 .pshot{margin:28px 0 0;max-width:380px}
 .pshot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
 .pshot figcaption{font-size:13px;color:#5b6576;margin-top:8px}
