@@ -1,7 +1,7 @@
 (function(){
 var WA='919137176461';
 /* the address of the site and the Google Analytics ID: the build writes both from site.json, so a move to another domain is one change there */
-var SITE_URL="https://deeplighthouse.github.io";
+var SITE_URL="https://deeplighthouse.com";
 var GA_ID="G-3E3C0WJ6MF";
 /* HOOKS run after every page render with the route {p:[path parts],q:{query}}; BOOT runs once at start-up, before the first render. */
 var HOOKS=[],BOOT=[],CUR=null,PRUNED=false;

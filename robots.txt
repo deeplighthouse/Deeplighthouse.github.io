@@ -21,4 +21,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://deeplighthouse.github.io/sitemap.xml
+Sitemap: https://deeplighthouse.com/sitemap.xml
