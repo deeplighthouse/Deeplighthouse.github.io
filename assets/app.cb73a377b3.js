@@ -2118,9 +2118,14 @@ BOOT.push(function(){
   function why(){try{if(!GA_ID)return 'no ID is set';if(localStorage.getItem('dlh-noga')==='1')return 'switched off on this device on the Privacy page';
     if(/^(localhost$|127\.|192\.168\.|10\.)/.test(location.hostname))return 'test addresses are not counted';
     if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl)return 'this browser asks websites not to track it, so its visits are left out'}catch(e){}return 'not started'}
-  function draw(){box.textContent='Visit counting check (shown only with ?dlhcheck=1)\nID: '+(GA_ID||'none')+'\nOn in this browser: '+(AN.on()?'yes':'no, '+why())+
+  /* a tap on WhatsApp opens a new tab, so each checked page also keeps its lines for ten minutes, and the next checked page shows them */
+  var LS='dlh-check',me=String(Date.now());
+  function rest(){try{return JSON.parse(localStorage.getItem(LS)||'[]').filter(function(x){return x&&x.id!==me&&Date.now()-x.t<6e5})}catch(e){return []}}
+  function keep(){try{var a=rest();a.push({id:me,t:Date.now(),p:location.pathname,ev:AN.log.map(function(x){return x[0]}),hits:hits});localStorage.setItem(LS,JSON.stringify(a.slice(-4)))}catch(e){}}
+  function draw(){keep();var old=rest();box.textContent='Visit counting check (shown only with ?dlhcheck=1)\nID: '+(GA_ID||'none')+'\nOn in this browser: '+(AN.on()?'yes':'no, '+why())+
     '\nGoogle tag running: '+(window.google_tag_manager?'yes':'no')+'\nEvents named by this page ('+AN.log.length+'): '+AN.log.map(function(x){return x[0]}).join(', ')+
-    '\nRequests to Google ('+hits.length+'):\n'+hits.join('\n')}
+    '\nRequests to Google ('+hits.length+'):\n'+hits.join('\n')+
+    (old.length?'\nPages checked before this one:'+old.map(function(x){return '\n'+x.p+' | events: '+(x.ev||[]).join(', ')+' | requests: '+(x.hits||[]).join('; ')}).join(''):'')}
   setInterval(draw,1000);draw();
 });
 function anWhere(el){return el.closest('#bbar')?'bottom_bar':el.closest('#mmenu')?'menu':el.closest('header')?'header':el.closest('footer')?'footer':el.closest('.cta')?'banner':el.closest('#srchRes')?'search':el.closest('.item')?'product_card':'page'}
