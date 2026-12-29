@@ -11,6 +11,8 @@ User-agent: Claude-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: meta-externalagent
+User-agent: meta-webindexer
+User-agent: meta-externalfetcher
 User-agent: Applebot
 User-agent: Applebot-Extended
 User-agent: Amazonbot
@@ -21,4 +23,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://deeplighthouse.com/sitemap.xml
+Sitemap: https://www.deeplighthouse.com/sitemap.xml
