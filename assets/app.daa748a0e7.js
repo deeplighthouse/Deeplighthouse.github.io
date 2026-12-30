@@ -793,7 +793,7 @@ function enquiry(){
     '<p class="eyebrow">Enquiry</p><h1 class="h1" style="font-size:clamp(36px,5vw,52px)">Tell us what you need.</h1>'+
     '<p class="lead">Share your phone number and your requirement. It reaches us on WhatsApp and we reply with models, prices and availability.</p>'+
     '<div class="contact">'+
-      '<a href="tel:+919137176461"><span class="ico">'+ic('phone')+'</span><p><b>Prefer to call?</b><span>+91 91371 76461</span></p></a>'+
+      '<a href="tel:+919137176461"><span class="ico">'+ic('phone')+'</span><p><b>Prefer to call?</b><span>+91 91371 76461 · +91 99303 30262</span></p></a>'+
       '<a href="'+wa('Hi, I have an enquiry.')+'" target="_blank" rel="noopener"><span class="ico">'+ic('chat')+'</span><p><b>Chat on WhatsApp</b><span>+91 91371 76461. Send a photo or your list.</span></p></a>'+
       '<a href="#/about?go=visit"><span class="ico">'+ic('pin')+'</span><p><b>Visit the showroom</b><span>APMC Market, Sector 19, Vashi. Daily 10 am to 10 pm.</span></p></a>'+
     '</div></div>'+
@@ -813,7 +813,7 @@ function quote(q){
     '<p class="lead">Share your requirement list, drawing or photos. We reply with brand-wise prices and availability. We don\'t sell online, so every quote comes straight from the showroom.</p>'+
     '<div class="contact">'+
       '<a href="'+wa('Hi, I\'d like a quotation.')+'" target="_blank" rel="noopener"><span class="ico">'+ic('chat')+'</span><p><b>WhatsApp directly</b><span>+91 91371 76461</span></p></a>'+
-      '<a href="tel:+919137176461"><span class="ico">'+ic('phone')+'</span><p><b>Call</b><span>+91 91371 76461</span></p></a>'+
+      '<a href="tel:+919137176461"><span class="ico">'+ic('phone')+'</span><p><b>Call</b><span>+91 91371 76461 · +91 99303 30262</span></p></a>'+
       '<a href="mailto:deep.dp14@gmail.com"><span class="ico">'+ic('mail')+'</span><p><b>Email us</b><span>deep.dp14@gmail.com</span></p></a>'+
       '<a href="#/about?go=visit"><span class="ico">'+ic('pin')+'</span><p><b>Visit the showroom</b><span>APMC Market, Sector 19, Vashi. Daily 10 am to 10 pm.</span></p></a>'+
     '</div></div>'+
@@ -2051,7 +2051,7 @@ var FAQ_K='SSSSSSSS'+'F'+'L'+'S'+'LLLLLLLLLLLLLL'+'FFFF'+'EEEE'+'SSS'+'LLLLLLLL'
  ['S','How do I get the price of a product?','Tap Ask price on the product, or add products to your enquiry list and send it on WhatsApp. We reply with today\'s price and availability.'],
  ['S','Can I get a quotation for my whole flat?','Yes. Send your list, floor plan or photos through Get a quote or on WhatsApp, and we reply with a brand-wise quotation.'],
  ['S','How do I reach the showroom?','We are on MAFCO Road in APMC Market, Sector 19, Vashi, opposite Dana Bhandar. Tap Get directions on this website to open the route in Google Maps.'],
- ['S','What is your phone and WhatsApp number?','WhatsApp and calls: +91 91371 76461.'],
+ ['S','What is your phone and WhatsApp number?','WhatsApp and calls: +91 91371 76461. You can also call +91 99303 30262.'],
  ['S','Do you have a showroom in Nerul, Kharghar or Panvel?','We have one showroom, in APMC Market, Vashi. We deliver the same day across Navi Mumbai, from Airoli to Panvel, Ulwe and Uran.'],
  ['S','Since when has Deep Light House been open?','Since 2012.'],
  ['L','Do you have lights for offices and shops?','Yes. Hanging profile lights, acoustic hanging lights, panel lights and cylinder lights for offices, clinics, cafes and studios, and magnetic track lights for shops and showrooms.'],
@@ -2073,6 +2073,7 @@ function factsBlock(){
    ['Address','Shop No. 6, Mathadi Bhavan, MAFCO Road, Opposite Dana Bhandar, APMC Market, Sector 19, Vashi, Navi Mumbai, Maharashtra 400703. Opposite Dana Bhandar'],
    ['Open','Every day, 10 am to 10 pm'],
    ['Call or WhatsApp','<a href="tel:+919137176461">+91 91371 76461</a>'],
+   ['Other phone','<a href="tel:+919930330262">+91 99303 30262</a>'],
    ['On display','Decorative and architectural lighting, LED lights, office, outdoor and solar lights, fans, switches, geysers, wires, MCBs and home appliances'],
    ['Delivery','Same day across Navi Mumbai, from Airoli to Panvel, Ulwe and Uran'],
    ['Parking','Available near the shop'],
