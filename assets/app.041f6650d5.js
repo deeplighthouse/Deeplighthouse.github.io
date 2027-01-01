@@ -691,7 +691,7 @@ function category(id,q){
   (c.id==='switches'?tg9Band():'')+
   (c.id==='switches'?plateLab():'')+
   (c.id==='fans'?saveCalc():'')+
-  '<div class="filter"><div class="wrap"><span class="lbl">'+(c.items||c.subs?'Show:':'Brand:')+'</span>'+
+  '<div class="filter" id="products"><div class="wrap"><span class="lbl">'+(c.items||c.subs?'Show:':'Brand:')+'</span>'+
     c.chips.map(function(ch){return '<button class="chip" type="button" data-f="'+ch[0]+'" aria-pressed="'+(ch[0]===f)+'">'+ch[1]+'</button>'}).join('')+'</div></div>'+slot('catbar',c)+
   '<section class="sec" style="padding-top:44px"><div class="wrap">'+
     Object.keys(TABSETS).filter(function(g){return prods.some(function(x){return x.tag!==g&&TABSETS[g].some(function(t){return t[0]===x.tag})})}).map(function(g){return '<div class="ttabs" role="tablist" data-g="'+g+'" hidden>'+TABSETS[g].map(function(t){return '<button type="button" role="tab" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'}).join('')+
