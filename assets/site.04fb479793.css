@@ -1168,3 +1168,6 @@ section.trust-band{position:relative;overflow:hidden;border:0;padding:36px 0;bac
   .cat:hover .go{transform:translateX(3px)}
   .btn.amber:hover::after{animation:dlhSheenOnce .8s ease}
 }
+/* small screens: a long button inside text wraps instead of pushing the page sideways; the facts card has one bottom line */
+.prose .btn{max-width:100%;white-space:normal;text-align:center;padding-top:8px;padding-bottom:8px}
+.glance div:last-child{border-bottom:0}
