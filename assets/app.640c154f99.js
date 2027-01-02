@@ -2252,6 +2252,8 @@ HOOKS.push(function(r){
   glScroll();
 });
 
+/* the footer year follows the calendar */
+BOOT.push(function(){var y=document.querySelector('.ftr .bot span');if(y)y.textContent=y.textContent.replace(/© \d{4}/,'© '+new Date().getFullYear())});
 BOOT.forEach(function(f){try{f()}catch(e){console.error(e)}});
 render();
 })();
